@@ -3,3 +3,5 @@ db/
 *.duckdb
 *.duckdb.wal
 tmp/
+
+node_modules
