@@ -1,0 +1,63 @@
+erDiagram
+  
+  "aw-olap.dim_employee" {
+      INTEGER BusinessEntityID 
+      VARCHAR NationalIDNumber 
+      VARCHAR LoginID 
+      VARCHAR OrganizationNode 
+      INTEGER OrganizationLevel 
+      VARCHAR JobTitle 
+      DATE BirthDate 
+      VARCHAR MaritalStatus 
+      VARCHAR Gender 
+      DATE HireDate 
+      BOOLEAN SalariedFlag 
+      SMALLINT VacationHours 
+      SMALLINT SickLeaveHours 
+      BOOLEAN CurrentFlag 
+      UUID rowguid 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "aw-olap.dim_ship_method" {
+      INTEGER ShipMethodID 
+      VARCHAR Name 
+      DECIMAL(19_4) ShipBase 
+      DECIMAL(19_4) ShipRate 
+      UUID rowguid 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "aw-olap.dim_vendor" {
+      INTEGER BusinessEntityID 
+      VARCHAR AccountNumber 
+      VARCHAR Name 
+      SMALLINT CreditRating 
+      BOOLEAN PreferredVendorStatus 
+      BOOLEAN ActiveFlag 
+      VARCHAR PurchasingWebServiceURL 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "aw-olap.fact_order_detail" {
+      INTEGER PurchaseOrderID 
+      INTEGER PurchaseOrderDetailID 
+      INTEGER VendorID 
+      INTEGER ShipMethodID 
+      INTEGER EmployeeID 
+      SMALLINT Status 
+      TIMESTAMP OrderDate 
+      TIMESTAMP ShipDate 
+      SMALLINT RevisionNumber 
+      TIMESTAMP DueDate 
+      INTEGER ProductID 
+      SMALLINT OrderQty 
+      DECIMAL(19_4) UnitPrice 
+      DECIMAL(19_4) LineTotal 
+      DECIMAL(8_2) ReceivedQty 
+      DECIMAL(8_2) RejectedQty 
+      INTEGER StockedQty 
+      DOUBLE FreightAllocated 
+      DOUBLE TaxAmtAllocated 
+      TIMESTAMP ModifiedDate 
+    }

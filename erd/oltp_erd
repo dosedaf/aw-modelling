@@ -1,0 +1,1374 @@
+erDiagram
+  
+  "oltp.Department" {
+      SMALLINT DepartmentID 
+      VARCHAR Name 
+      VARCHAR GroupName 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.Employee" {
+      INTEGER BusinessEntityID 
+      VARCHAR NationalIDNumber 
+      VARCHAR LoginID 
+      VARCHAR OrganizationNode 
+      INTEGER OrganizationLevel 
+      VARCHAR JobTitle 
+      DATE BirthDate 
+      VARCHAR MaritalStatus 
+      VARCHAR Gender 
+      DATE HireDate 
+      BOOLEAN SalariedFlag 
+      SMALLINT VacationHours 
+      SMALLINT SickLeaveHours 
+      BOOLEAN CurrentFlag 
+      UUID rowguid 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.EmployeeDepartmentHistory" {
+      INTEGER BusinessEntityID 
+      SMALLINT DepartmentID 
+      SMALLINT ShiftID 
+      DATE StartDate 
+      DATE EndDate 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.EmployeePayHistory" {
+      INTEGER BusinessEntityID 
+      TIMESTAMP RateChangeDate 
+      DECIMAL(19_4) Rate 
+      SMALLINT PayFrequency 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.JobCandidate" {
+      INTEGER JobCandidateID 
+      INTEGER BusinessEntityID 
+      VARCHAR Resume 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.Shift" {
+      SMALLINT ShiftID 
+      VARCHAR Name 
+      TIME StartTime 
+      TIME EndTime 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.Address" {
+      INTEGER AddressID 
+      VARCHAR AddressLine1 
+      VARCHAR AddressLine2 
+      VARCHAR City 
+      INTEGER StateProvinceID 
+      VARCHAR PostalCode 
+      VARCHAR SpatialLocation 
+      UUID rowguid 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.AddressType" {
+      INTEGER AddressTypeID 
+      VARCHAR Name 
+      UUID rowguid 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.BusinessEntity" {
+      INTEGER BusinessEntityID 
+      UUID rowguid 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.BusinessEntityAddress" {
+      INTEGER BusinessEntityID 
+      INTEGER AddressID 
+      INTEGER AddressTypeID 
+      UUID rowguid 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.BusinessEntityContact" {
+      INTEGER BusinessEntityID 
+      INTEGER PersonID 
+      INTEGER ContactTypeID 
+      UUID rowguid 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.ContactType" {
+      INTEGER ContactTypeID 
+      VARCHAR Name 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.CountryRegion" {
+      VARCHAR CountryRegionCode 
+      VARCHAR Name 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.EmailAddress" {
+      INTEGER BusinessEntityID 
+      INTEGER EmailAddressID 
+      VARCHAR EmailAddress 
+      UUID rowguid 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.Password" {
+      INTEGER BusinessEntityID 
+      VARCHAR PasswordHash 
+      VARCHAR PasswordSalt 
+      UUID rowguid 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.Person" {
+      INTEGER BusinessEntityID 
+      VARCHAR PersonType 
+      BOOLEAN NameStyle 
+      VARCHAR Title 
+      VARCHAR FirstName 
+      VARCHAR MiddleName 
+      VARCHAR LastName 
+      VARCHAR Suffix 
+      INTEGER EmailPromotion 
+      VARCHAR AdditionalContactInfo 
+      VARCHAR Demographics 
+      UUID rowguid 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.PersonPhone" {
+      INTEGER BusinessEntityID 
+      VARCHAR PhoneNumber 
+      INTEGER PhoneNumberTypeID 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.PhoneNumberType" {
+      INTEGER PhoneNumberTypeID 
+      VARCHAR Name 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.StateProvince" {
+      INTEGER StateProvinceID 
+      VARCHAR StateProvinceCode 
+      VARCHAR CountryRegionCode 
+      BOOLEAN IsOnlyStateProvinceFlag 
+      VARCHAR Name 
+      INTEGER TerritoryID 
+      UUID rowguid 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.BillOfMaterials" {
+      INTEGER BillOfMaterialsID 
+      INTEGER ProductAssemblyID 
+      INTEGER ComponentID 
+      TIMESTAMP StartDate 
+      TIMESTAMP EndDate 
+      VARCHAR UnitMeasureCode 
+      SMALLINT BOMLevel 
+      DECIMAL(8_2) PerAssemblyQty 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.Culture" {
+      VARCHAR CultureID 
+      VARCHAR Name 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.Document" {
+      VARCHAR DocumentNode 
+      INTEGER DocumentLevel 
+      VARCHAR Title 
+      INTEGER Owner 
+      BOOLEAN FolderFlag 
+      VARCHAR FileName 
+      VARCHAR FileExtension 
+      VARCHAR Revision 
+      INTEGER ChangeNumber 
+      SMALLINT Status 
+      VARCHAR DocumentSummary 
+      BLOB Document 
+      UUID rowguid 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.Illustration" {
+      INTEGER IllustrationID 
+      VARCHAR Diagram 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.Location" {
+      SMALLINT LocationID 
+      VARCHAR Name 
+      DECIMAL(10_4) CostRate 
+      DECIMAL(8_2) Availability 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.Product" {
+      INTEGER ProductID 
+      VARCHAR Name 
+      VARCHAR ProductNumber 
+      BOOLEAN MakeFlag 
+      BOOLEAN FinishedGoodsFlag 
+      VARCHAR Color 
+      SMALLINT SafetyStockLevel 
+      SMALLINT ReorderPoint 
+      DECIMAL(19_4) StandardCost 
+      DECIMAL(19_4) ListPrice 
+      VARCHAR Size 
+      VARCHAR SizeUnitMeasureCode 
+      VARCHAR WeightUnitMeasureCode 
+      DECIMAL(8_2) Weight 
+      INTEGER DaysToManufacture 
+      VARCHAR ProductLine 
+      VARCHAR Class 
+      VARCHAR Style 
+      INTEGER ProductSubcategoryID 
+      INTEGER ProductModelID 
+      TIMESTAMP SellStartDate 
+      TIMESTAMP SellEndDate 
+      TIMESTAMP DiscontinuedDate 
+      UUID rowguid 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.ProductCategory" {
+      INTEGER ProductCategoryID 
+      VARCHAR Name 
+      UUID rowguid 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.ProductCostHistory" {
+      INTEGER ProductID 
+      TIMESTAMP StartDate 
+      TIMESTAMP EndDate 
+      DECIMAL(19_4) StandardCost 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.ProductDescription" {
+      INTEGER ProductDescriptionID 
+      VARCHAR Description 
+      UUID rowguid 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.ProductDocument" {
+      INTEGER ProductID 
+      VARCHAR DocumentNode 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.ProductInventory" {
+      INTEGER ProductID 
+      SMALLINT LocationID 
+      VARCHAR Shelf 
+      SMALLINT Bin 
+      SMALLINT Quantity 
+      UUID rowguid 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.ProductListPriceHistory" {
+      INTEGER ProductID 
+      TIMESTAMP StartDate 
+      TIMESTAMP EndDate 
+      DECIMAL(19_4) ListPrice 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.ProductModel" {
+      INTEGER ProductModelID 
+      VARCHAR Name 
+      VARCHAR CatalogDescription 
+      VARCHAR Instructions 
+      UUID rowguid 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.ProductModelIllustration" {
+      INTEGER ProductModelID 
+      INTEGER IllustrationID 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.ProductModelProductDescriptionCulture" {
+      INTEGER ProductModelID 
+      INTEGER ProductDescriptionID 
+      VARCHAR CultureID 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.ProductPhoto" {
+      INTEGER ProductPhotoID 
+      BLOB ThumbNailPhoto 
+      VARCHAR ThumbnailPhotoFileName 
+      BLOB LargePhoto 
+      VARCHAR LargePhotoFileName 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.ProductProductPhoto" {
+      INTEGER ProductID 
+      INTEGER ProductPhotoID 
+      BOOLEAN Primary 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.ProductReview" {
+      INTEGER ProductReviewID 
+      INTEGER ProductID 
+      VARCHAR ReviewerName 
+      TIMESTAMP ReviewDate 
+      VARCHAR EmailAddress 
+      INTEGER Rating 
+      VARCHAR Comments 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.ProductSubcategory" {
+      INTEGER ProductSubcategoryID 
+      INTEGER ProductCategoryID 
+      VARCHAR Name 
+      UUID rowguid 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.ScrapReason" {
+      SMALLINT ScrapReasonID 
+      VARCHAR Name 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.TransactionHistory" {
+      INTEGER TransactionID 
+      INTEGER ProductID 
+      INTEGER ReferenceOrderID 
+      INTEGER ReferenceOrderLineID 
+      TIMESTAMP TransactionDate 
+      VARCHAR TransactionType 
+      INTEGER Quantity 
+      DECIMAL(19_4) ActualCost 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.TransactionHistoryArchive" {
+      INTEGER TransactionID 
+      INTEGER ProductID 
+      INTEGER ReferenceOrderID 
+      INTEGER ReferenceOrderLineID 
+      TIMESTAMP TransactionDate 
+      VARCHAR TransactionType 
+      INTEGER Quantity 
+      DECIMAL(19_4) ActualCost 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.UnitMeasure" {
+      VARCHAR UnitMeasureCode 
+      VARCHAR Name 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.WorkOrder" {
+      INTEGER WorkOrderID 
+      INTEGER ProductID 
+      INTEGER OrderQty 
+      INTEGER StockedQty 
+      SMALLINT ScrappedQty 
+      TIMESTAMP StartDate 
+      TIMESTAMP EndDate 
+      TIMESTAMP DueDate 
+      SMALLINT ScrapReasonID 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.WorkOrderRouting" {
+      INTEGER WorkOrderID 
+      INTEGER ProductID 
+      SMALLINT OperationSequence 
+      SMALLINT LocationID 
+      TIMESTAMP ScheduledStartDate 
+      TIMESTAMP ScheduledEndDate 
+      TIMESTAMP ActualStartDate 
+      TIMESTAMP ActualEndDate 
+      DECIMAL(9_4) ActualResourceHrs 
+      DECIMAL(19_4) PlannedCost 
+      DECIMAL(19_4) ActualCost 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.ProductVendor" {
+      INTEGER ProductID 
+      INTEGER BusinessEntityID 
+      INTEGER AverageLeadTime 
+      DECIMAL(19_4) StandardPrice 
+      DECIMAL(19_4) LastReceiptCost 
+      TIMESTAMP LastReceiptDate 
+      INTEGER MinOrderQty 
+      INTEGER MaxOrderQty 
+      INTEGER OnOrderQty 
+      VARCHAR UnitMeasureCode 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.PurchaseOrderDetail" {
+      INTEGER PurchaseOrderID 
+      INTEGER PurchaseOrderDetailID 
+      TIMESTAMP DueDate 
+      SMALLINT OrderQty 
+      INTEGER ProductID 
+      DECIMAL(19_4) UnitPrice 
+      DECIMAL(19_4) LineTotal 
+      DECIMAL(8_2) ReceivedQty 
+      DECIMAL(8_2) RejectedQty 
+      INTEGER StockedQty 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.PurchaseOrderHeader" {
+      INTEGER PurchaseOrderID 
+      SMALLINT RevisionNumber 
+      SMALLINT Status 
+      INTEGER EmployeeID 
+      INTEGER VendorID 
+      INTEGER ShipMethodID 
+      TIMESTAMP OrderDate 
+      TIMESTAMP ShipDate 
+      DECIMAL(19_4) SubTotal 
+      DECIMAL(19_4) TaxAmt 
+      DECIMAL(19_4) Freight 
+      DECIMAL(19_4) TotalDue 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.ShipMethod" {
+      INTEGER ShipMethodID 
+      VARCHAR Name 
+      DECIMAL(19_4) ShipBase 
+      DECIMAL(19_4) ShipRate 
+      UUID rowguid 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.Vendor" {
+      INTEGER BusinessEntityID 
+      VARCHAR AccountNumber 
+      VARCHAR Name 
+      SMALLINT CreditRating 
+      BOOLEAN PreferredVendorStatus 
+      BOOLEAN ActiveFlag 
+      VARCHAR PurchasingWebServiceURL 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.CountryRegionCurrency" {
+      VARCHAR CountryRegionCode 
+      VARCHAR CurrencyCode 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.CreditCard" {
+      INTEGER CreditCardID 
+      VARCHAR CardType 
+      VARCHAR CardNumber 
+      SMALLINT ExpMonth 
+      SMALLINT ExpYear 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.Currency" {
+      VARCHAR CurrencyCode 
+      VARCHAR Name 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.CurrencyRate" {
+      INTEGER CurrencyRateID 
+      TIMESTAMP CurrencyRateDate 
+      VARCHAR FromCurrencyCode 
+      VARCHAR ToCurrencyCode 
+      DECIMAL(19_4) AverageRate 
+      DECIMAL(19_4) EndOfDayRate 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.Customer" {
+      INTEGER CustomerID 
+      INTEGER PersonID 
+      INTEGER StoreID 
+      INTEGER TerritoryID 
+      VARCHAR AccountNumber 
+      UUID rowguid 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.PersonCreditCard" {
+      INTEGER BusinessEntityID 
+      INTEGER CreditCardID 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.SalesOrderDetail" {
+      INTEGER SalesOrderID 
+      INTEGER SalesOrderDetailID 
+      VARCHAR CarrierTrackingNumber 
+      SMALLINT OrderQty 
+      INTEGER ProductID 
+      INTEGER SpecialOfferID 
+      DECIMAL(19_4) UnitPrice 
+      DECIMAL(19_4) UnitPriceDiscount 
+      DECIMAL(19_4) LineTotal 
+      UUID rowguid 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.SalesOrderHeader" {
+      INTEGER SalesOrderID 
+      SMALLINT RevisionNumber 
+      TIMESTAMP OrderDate 
+      TIMESTAMP DueDate 
+      TIMESTAMP ShipDate 
+      SMALLINT Status 
+      BOOLEAN OnlineOrderFlag 
+      VARCHAR SalesOrderNumber 
+      VARCHAR PurchaseOrderNumber 
+      VARCHAR AccountNumber 
+      INTEGER CustomerID 
+      INTEGER SalesPersonID 
+      INTEGER TerritoryID 
+      INTEGER BillToAddressID 
+      INTEGER ShipToAddressID 
+      INTEGER ShipMethodID 
+      INTEGER CreditCardID 
+      VARCHAR CreditCardApprovalCode 
+      INTEGER CurrencyRateID 
+      DECIMAL(19_4) SubTotal 
+      DECIMAL(19_4) TaxAmt 
+      DECIMAL(19_4) Freight 
+      DECIMAL(19_4) TotalDue 
+      VARCHAR Comment 
+      UUID rowguid 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.SalesOrderHeaderSalesReason" {
+      INTEGER SalesOrderID 
+      INTEGER SalesReasonID 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.SalesPerson" {
+      INTEGER BusinessEntityID 
+      INTEGER TerritoryID 
+      DECIMAL(19_4) SalesQuota 
+      DECIMAL(19_4) Bonus 
+      DECIMAL(10_4) CommissionPct 
+      DECIMAL(19_4) SalesYTD 
+      DECIMAL(19_4) SalesLastYear 
+      UUID rowguid 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.SalesPersonQuotaHistory" {
+      INTEGER BusinessEntityID 
+      TIMESTAMP QuotaDate 
+      DECIMAL(19_4) SalesQuota 
+      UUID rowguid 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.SalesReason" {
+      INTEGER SalesReasonID 
+      VARCHAR Name 
+      VARCHAR ReasonType 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.SalesTaxRate" {
+      INTEGER SalesTaxRateID 
+      INTEGER StateProvinceID 
+      SMALLINT TaxType 
+      DECIMAL(10_4) TaxRate 
+      VARCHAR Name 
+      UUID rowguid 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.SalesTerritory" {
+      INTEGER TerritoryID 
+      VARCHAR Name 
+      VARCHAR CountryRegionCode 
+      VARCHAR Group 
+      DECIMAL(19_4) SalesYTD 
+      DECIMAL(19_4) SalesLastYear 
+      DECIMAL(19_4) CostYTD 
+      DECIMAL(19_4) CostLastYear 
+      UUID rowguid 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.SalesTerritoryHistory" {
+      INTEGER BusinessEntityID 
+      INTEGER TerritoryID 
+      TIMESTAMP StartDate 
+      TIMESTAMP EndDate 
+      UUID rowguid 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.ShoppingCartItem" {
+      INTEGER ShoppingCartItemID 
+      VARCHAR ShoppingCartID 
+      INTEGER Quantity 
+      INTEGER ProductID 
+      TIMESTAMP DateCreated 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.SpecialOffer" {
+      INTEGER SpecialOfferID 
+      VARCHAR Description 
+      DECIMAL(10_4) DiscountPct 
+      VARCHAR Type 
+      VARCHAR Category 
+      TIMESTAMP StartDate 
+      TIMESTAMP EndDate 
+      INTEGER MinQty 
+      INTEGER MaxQty 
+      UUID rowguid 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.SpecialOfferProduct" {
+      INTEGER SpecialOfferID 
+      INTEGER ProductID 
+      UUID rowguid 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.Store" {
+      INTEGER BusinessEntityID 
+      VARCHAR Name 
+      INTEGER SalesPersonID 
+      VARCHAR Demographics 
+      UUID rowguid 
+      TIMESTAMP ModifiedDate 
+    }
+
+    "oltp.columns" {
+      VARCHAR schema_name 
+      VARCHAR table_name 
+      INTEGER ordinal 
+      VARCHAR column_name 
+      VARCHAR data_type 
+      VARCHAR sql_server_type 
+      BOOLEAN is_computed 
+    }
+
+    "oltp.foreign_keys" {
+      VARCHAR schema_name 
+      VARCHAR table_name 
+      VARCHAR constraint_name 
+      VARCHAR[] columns 
+      VARCHAR ref_schema 
+      VARCHAR ref_table 
+      VARCHAR[] ref_columns 
+    }
+
+    "oltp.primary_keys" {
+      VARCHAR schema_name 
+      VARCHAR table_name 
+      VARCHAR constraint_name 
+      VARCHAR[] columns 
+    }
+
+    "oltp.tables" {
+      VARCHAR schema_name 
+      VARCHAR table_name 
+      VARCHAR source_file 
+      BIGINT rows 
+      INTEGER columns 
+    }
+
+    "oltp.humanresources_department" {
+      VARCHAR DepartmentID 
+      VARCHAR Name 
+      VARCHAR GroupName 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.humanresources_employee" {
+      VARCHAR BusinessEntityID 
+      VARCHAR NationalIDNumber 
+      VARCHAR LoginID 
+      VARCHAR OrganizationNode 
+      VARCHAR OrganizationLevel 
+      VARCHAR JobTitle 
+      VARCHAR BirthDate 
+      VARCHAR MaritalStatus 
+      VARCHAR Gender 
+      VARCHAR HireDate 
+      VARCHAR SalariedFlag 
+      VARCHAR VacationHours 
+      VARCHAR SickLeaveHours 
+      VARCHAR CurrentFlag 
+      VARCHAR rowguid 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.humanresources_employeedepartmenthistory" {
+      VARCHAR BusinessEntityID 
+      VARCHAR DepartmentID 
+      VARCHAR ShiftID 
+      VARCHAR StartDate 
+      VARCHAR EndDate 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.humanresources_employeepayhistory" {
+      VARCHAR BusinessEntityID 
+      VARCHAR RateChangeDate 
+      VARCHAR Rate 
+      VARCHAR PayFrequency 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.humanresources_jobcandidate" {
+      VARCHAR JobCandidateID 
+      VARCHAR BusinessEntityID 
+      VARCHAR Resume 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.humanresources_shift" {
+      VARCHAR ShiftID 
+      VARCHAR Name 
+      VARCHAR StartTime 
+      VARCHAR EndTime 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.person_address" {
+      VARCHAR AddressID 
+      VARCHAR AddressLine1 
+      VARCHAR AddressLine2 
+      VARCHAR City 
+      VARCHAR StateProvinceID 
+      VARCHAR PostalCode 
+      VARCHAR SpatialLocation 
+      VARCHAR rowguid 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.person_addresstype" {
+      VARCHAR AddressTypeID 
+      VARCHAR Name 
+      VARCHAR rowguid 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.person_businessentity" {
+      VARCHAR BusinessEntityID 
+      VARCHAR rowguid 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.person_businessentityaddress" {
+      VARCHAR BusinessEntityID 
+      VARCHAR AddressID 
+      VARCHAR AddressTypeID 
+      VARCHAR rowguid 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.person_businessentitycontact" {
+      VARCHAR BusinessEntityID 
+      VARCHAR PersonID 
+      VARCHAR ContactTypeID 
+      VARCHAR rowguid 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.person_contacttype" {
+      VARCHAR ContactTypeID 
+      VARCHAR Name 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.person_countryregion" {
+      VARCHAR CountryRegionCode 
+      VARCHAR Name 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.person_emailaddress" {
+      VARCHAR BusinessEntityID 
+      VARCHAR EmailAddressID 
+      VARCHAR EmailAddress 
+      VARCHAR rowguid 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.person_password" {
+      VARCHAR BusinessEntityID 
+      VARCHAR PasswordHash 
+      VARCHAR PasswordSalt 
+      VARCHAR rowguid 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.person_person" {
+      VARCHAR BusinessEntityID 
+      VARCHAR PersonType 
+      VARCHAR NameStyle 
+      VARCHAR Title 
+      VARCHAR FirstName 
+      VARCHAR MiddleName 
+      VARCHAR LastName 
+      VARCHAR Suffix 
+      VARCHAR EmailPromotion 
+      VARCHAR AdditionalContactInfo 
+      VARCHAR Demographics 
+      VARCHAR rowguid 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.person_personphone" {
+      VARCHAR BusinessEntityID 
+      VARCHAR PhoneNumber 
+      VARCHAR PhoneNumberTypeID 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.person_phonenumbertype" {
+      VARCHAR PhoneNumberTypeID 
+      VARCHAR Name 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.person_stateprovince" {
+      VARCHAR StateProvinceID 
+      VARCHAR StateProvinceCode 
+      VARCHAR CountryRegionCode 
+      VARCHAR IsOnlyStateProvinceFlag 
+      VARCHAR Name 
+      VARCHAR TerritoryID 
+      VARCHAR rowguid 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.production_billofmaterials" {
+      VARCHAR BillOfMaterialsID 
+      VARCHAR ProductAssemblyID 
+      VARCHAR ComponentID 
+      VARCHAR StartDate 
+      VARCHAR EndDate 
+      VARCHAR UnitMeasureCode 
+      VARCHAR BOMLevel 
+      VARCHAR PerAssemblyQty 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.production_culture" {
+      VARCHAR CultureID 
+      VARCHAR Name 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.production_document" {
+      VARCHAR DocumentNode 
+      VARCHAR DocumentLevel 
+      VARCHAR Title 
+      VARCHAR Owner 
+      VARCHAR FolderFlag 
+      VARCHAR FileName 
+      VARCHAR FileExtension 
+      VARCHAR Revision 
+      VARCHAR ChangeNumber 
+      VARCHAR Status 
+      VARCHAR DocumentSummary 
+      VARCHAR Document 
+      VARCHAR rowguid 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.production_illustration" {
+      VARCHAR IllustrationID 
+      VARCHAR Diagram 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.production_location" {
+      VARCHAR LocationID 
+      VARCHAR Name 
+      VARCHAR CostRate 
+      VARCHAR Availability 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.production_product" {
+      VARCHAR ProductID 
+      VARCHAR Name 
+      VARCHAR ProductNumber 
+      VARCHAR MakeFlag 
+      VARCHAR FinishedGoodsFlag 
+      VARCHAR Color 
+      VARCHAR SafetyStockLevel 
+      VARCHAR ReorderPoint 
+      VARCHAR StandardCost 
+      VARCHAR ListPrice 
+      VARCHAR Size 
+      VARCHAR SizeUnitMeasureCode 
+      VARCHAR WeightUnitMeasureCode 
+      VARCHAR Weight 
+      VARCHAR DaysToManufacture 
+      VARCHAR ProductLine 
+      VARCHAR Class 
+      VARCHAR Style 
+      VARCHAR ProductSubcategoryID 
+      VARCHAR ProductModelID 
+      VARCHAR SellStartDate 
+      VARCHAR SellEndDate 
+      VARCHAR DiscontinuedDate 
+      VARCHAR rowguid 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.production_productcategory" {
+      VARCHAR ProductCategoryID 
+      VARCHAR Name 
+      VARCHAR rowguid 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.production_productcosthistory" {
+      VARCHAR ProductID 
+      VARCHAR StartDate 
+      VARCHAR EndDate 
+      VARCHAR StandardCost 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.production_productdescription" {
+      VARCHAR ProductDescriptionID 
+      VARCHAR Description 
+      VARCHAR rowguid 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.production_productdocument" {
+      VARCHAR ProductID 
+      VARCHAR DocumentNode 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.production_productinventory" {
+      VARCHAR ProductID 
+      VARCHAR LocationID 
+      VARCHAR Shelf 
+      VARCHAR Bin 
+      VARCHAR Quantity 
+      VARCHAR rowguid 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.production_productlistpricehistory" {
+      VARCHAR ProductID 
+      VARCHAR StartDate 
+      VARCHAR EndDate 
+      VARCHAR ListPrice 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.production_productmodel" {
+      VARCHAR ProductModelID 
+      VARCHAR Name 
+      VARCHAR CatalogDescription 
+      VARCHAR Instructions 
+      VARCHAR rowguid 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.production_productmodelillustration" {
+      VARCHAR ProductModelID 
+      VARCHAR IllustrationID 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.production_productmodelproductdescriptionculture" {
+      VARCHAR ProductModelID 
+      VARCHAR ProductDescriptionID 
+      VARCHAR CultureID 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.production_productphoto" {
+      VARCHAR ProductPhotoID 
+      VARCHAR ThumbNailPhoto 
+      VARCHAR ThumbnailPhotoFileName 
+      VARCHAR LargePhoto 
+      VARCHAR LargePhotoFileName 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.production_productproductphoto" {
+      VARCHAR ProductID 
+      VARCHAR ProductPhotoID 
+      VARCHAR Primary 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.production_productreview" {
+      VARCHAR ProductReviewID 
+      VARCHAR ProductID 
+      VARCHAR ReviewerName 
+      VARCHAR ReviewDate 
+      VARCHAR EmailAddress 
+      VARCHAR Rating 
+      VARCHAR Comments 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.production_productsubcategory" {
+      VARCHAR ProductSubcategoryID 
+      VARCHAR ProductCategoryID 
+      VARCHAR Name 
+      VARCHAR rowguid 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.production_scrapreason" {
+      VARCHAR ScrapReasonID 
+      VARCHAR Name 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.production_transactionhistory" {
+      VARCHAR TransactionID 
+      VARCHAR ProductID 
+      VARCHAR ReferenceOrderID 
+      VARCHAR ReferenceOrderLineID 
+      VARCHAR TransactionDate 
+      VARCHAR TransactionType 
+      VARCHAR Quantity 
+      VARCHAR ActualCost 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.production_transactionhistoryarchive" {
+      VARCHAR TransactionID 
+      VARCHAR ProductID 
+      VARCHAR ReferenceOrderID 
+      VARCHAR ReferenceOrderLineID 
+      VARCHAR TransactionDate 
+      VARCHAR TransactionType 
+      VARCHAR Quantity 
+      VARCHAR ActualCost 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.production_unitmeasure" {
+      VARCHAR UnitMeasureCode 
+      VARCHAR Name 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.production_workorder" {
+      VARCHAR WorkOrderID 
+      VARCHAR ProductID 
+      VARCHAR OrderQty 
+      VARCHAR StockedQty 
+      VARCHAR ScrappedQty 
+      VARCHAR StartDate 
+      VARCHAR EndDate 
+      VARCHAR DueDate 
+      VARCHAR ScrapReasonID 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.production_workorderrouting" {
+      VARCHAR WorkOrderID 
+      VARCHAR ProductID 
+      VARCHAR OperationSequence 
+      VARCHAR LocationID 
+      VARCHAR ScheduledStartDate 
+      VARCHAR ScheduledEndDate 
+      VARCHAR ActualStartDate 
+      VARCHAR ActualEndDate 
+      VARCHAR ActualResourceHrs 
+      VARCHAR PlannedCost 
+      VARCHAR ActualCost 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.purchasing_productvendor" {
+      VARCHAR ProductID 
+      VARCHAR BusinessEntityID 
+      VARCHAR AverageLeadTime 
+      VARCHAR StandardPrice 
+      VARCHAR LastReceiptCost 
+      VARCHAR LastReceiptDate 
+      VARCHAR MinOrderQty 
+      VARCHAR MaxOrderQty 
+      VARCHAR OnOrderQty 
+      VARCHAR UnitMeasureCode 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.purchasing_purchaseorderdetail" {
+      VARCHAR PurchaseOrderID 
+      VARCHAR PurchaseOrderDetailID 
+      VARCHAR DueDate 
+      VARCHAR OrderQty 
+      VARCHAR ProductID 
+      VARCHAR UnitPrice 
+      VARCHAR LineTotal 
+      VARCHAR ReceivedQty 
+      VARCHAR RejectedQty 
+      VARCHAR StockedQty 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.purchasing_purchaseorderheader" {
+      VARCHAR PurchaseOrderID 
+      VARCHAR RevisionNumber 
+      VARCHAR Status 
+      VARCHAR EmployeeID 
+      VARCHAR VendorID 
+      VARCHAR ShipMethodID 
+      VARCHAR OrderDate 
+      VARCHAR ShipDate 
+      VARCHAR SubTotal 
+      VARCHAR TaxAmt 
+      VARCHAR Freight 
+      VARCHAR TotalDue 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.purchasing_shipmethod" {
+      VARCHAR ShipMethodID 
+      VARCHAR Name 
+      VARCHAR ShipBase 
+      VARCHAR ShipRate 
+      VARCHAR rowguid 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.purchasing_vendor" {
+      VARCHAR BusinessEntityID 
+      VARCHAR AccountNumber 
+      VARCHAR Name 
+      VARCHAR CreditRating 
+      VARCHAR PreferredVendorStatus 
+      VARCHAR ActiveFlag 
+      VARCHAR PurchasingWebServiceURL 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.sales_countryregioncurrency" {
+      VARCHAR CountryRegionCode 
+      VARCHAR CurrencyCode 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.sales_creditcard" {
+      VARCHAR CreditCardID 
+      VARCHAR CardType 
+      VARCHAR CardNumber 
+      VARCHAR ExpMonth 
+      VARCHAR ExpYear 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.sales_currency" {
+      VARCHAR CurrencyCode 
+      VARCHAR Name 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.sales_currencyrate" {
+      VARCHAR CurrencyRateID 
+      VARCHAR CurrencyRateDate 
+      VARCHAR FromCurrencyCode 
+      VARCHAR ToCurrencyCode 
+      VARCHAR AverageRate 
+      VARCHAR EndOfDayRate 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.sales_customer" {
+      VARCHAR CustomerID 
+      VARCHAR PersonID 
+      VARCHAR StoreID 
+      VARCHAR TerritoryID 
+      VARCHAR AccountNumber 
+      VARCHAR rowguid 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.sales_personcreditcard" {
+      VARCHAR BusinessEntityID 
+      VARCHAR CreditCardID 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.sales_salesorderdetail" {
+      VARCHAR SalesOrderID 
+      VARCHAR SalesOrderDetailID 
+      VARCHAR CarrierTrackingNumber 
+      VARCHAR OrderQty 
+      VARCHAR ProductID 
+      VARCHAR SpecialOfferID 
+      VARCHAR UnitPrice 
+      VARCHAR UnitPriceDiscount 
+      VARCHAR LineTotal 
+      VARCHAR rowguid 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.sales_salesorderheader" {
+      VARCHAR SalesOrderID 
+      VARCHAR RevisionNumber 
+      VARCHAR OrderDate 
+      VARCHAR DueDate 
+      VARCHAR ShipDate 
+      VARCHAR Status 
+      VARCHAR OnlineOrderFlag 
+      VARCHAR SalesOrderNumber 
+      VARCHAR PurchaseOrderNumber 
+      VARCHAR AccountNumber 
+      VARCHAR CustomerID 
+      VARCHAR SalesPersonID 
+      VARCHAR TerritoryID 
+      VARCHAR BillToAddressID 
+      VARCHAR ShipToAddressID 
+      VARCHAR ShipMethodID 
+      VARCHAR CreditCardID 
+      VARCHAR CreditCardApprovalCode 
+      VARCHAR CurrencyRateID 
+      VARCHAR SubTotal 
+      VARCHAR TaxAmt 
+      VARCHAR Freight 
+      VARCHAR TotalDue 
+      VARCHAR Comment 
+      VARCHAR rowguid 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.sales_salesorderheadersalesreason" {
+      VARCHAR SalesOrderID 
+      VARCHAR SalesReasonID 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.sales_salesperson" {
+      VARCHAR BusinessEntityID 
+      VARCHAR TerritoryID 
+      VARCHAR SalesQuota 
+      VARCHAR Bonus 
+      VARCHAR CommissionPct 
+      VARCHAR SalesYTD 
+      VARCHAR SalesLastYear 
+      VARCHAR rowguid 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.sales_salespersonquotahistory" {
+      VARCHAR BusinessEntityID 
+      VARCHAR QuotaDate 
+      VARCHAR SalesQuota 
+      VARCHAR rowguid 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.sales_salesreason" {
+      VARCHAR SalesReasonID 
+      VARCHAR Name 
+      VARCHAR ReasonType 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.sales_salestaxrate" {
+      VARCHAR SalesTaxRateID 
+      VARCHAR StateProvinceID 
+      VARCHAR TaxType 
+      VARCHAR TaxRate 
+      VARCHAR Name 
+      VARCHAR rowguid 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.sales_salesterritory" {
+      VARCHAR TerritoryID 
+      VARCHAR Name 
+      VARCHAR CountryRegionCode 
+      VARCHAR Group 
+      VARCHAR SalesYTD 
+      VARCHAR SalesLastYear 
+      VARCHAR CostYTD 
+      VARCHAR CostLastYear 
+      VARCHAR rowguid 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.sales_salesterritoryhistory" {
+      VARCHAR BusinessEntityID 
+      VARCHAR TerritoryID 
+      VARCHAR StartDate 
+      VARCHAR EndDate 
+      VARCHAR rowguid 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.sales_shoppingcartitem" {
+      VARCHAR ShoppingCartItemID 
+      VARCHAR ShoppingCartID 
+      VARCHAR Quantity 
+      VARCHAR ProductID 
+      VARCHAR DateCreated 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.sales_specialoffer" {
+      VARCHAR SpecialOfferID 
+      VARCHAR Description 
+      VARCHAR DiscountPct 
+      VARCHAR Type 
+      VARCHAR Category 
+      VARCHAR StartDate 
+      VARCHAR EndDate 
+      VARCHAR MinQty 
+      VARCHAR MaxQty 
+      VARCHAR rowguid 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.sales_specialofferproduct" {
+      VARCHAR SpecialOfferID 
+      VARCHAR ProductID 
+      VARCHAR rowguid 
+      VARCHAR ModifiedDate 
+    }
+
+    "oltp.sales_store" {
+      VARCHAR BusinessEntityID 
+      VARCHAR Name 
+      VARCHAR SalesPersonID 
+      VARCHAR Demographics 
+      VARCHAR rowguid 
+      VARCHAR ModifiedDate 
+    }
