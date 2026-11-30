@@ -189,7 +189,6 @@ SELECT row_number() OVER (ORDER BY w.WorkOrderID) AS work_order_sk,
 FROM oltp.Production.WorkOrder w
 LEFT JOIN dim_product p ON p.product_id = w.ProductID
 LEFT JOIN dim_scrap_reason sr ON sr.scrap_reason_id = w.ScrapReasonID;
-
 -- Self-check: grain, dimension coverage, date coverage.
 SELECT
     (SELECT count(*) FROM fact_work_order) AS fact_rows,
@@ -206,6 +205,7 @@ SELECT
     (SELECT sum(order_qty) FROM fact_work_order) AS order_qty,
     (SELECT sum(stocked_qty) FROM fact_work_order) AS stocked_qty,
     (SELECT sum(scrapped_qty) FROM fact_work_order) AS scrapped_qty;
+
 -- Grain: one row per Purchasing.PurchaseOrderDetail row
 -- (one purchase order line = one product on one order).
 CREATE OR REPLACE TABLE fact_purchase_order_detail AS
