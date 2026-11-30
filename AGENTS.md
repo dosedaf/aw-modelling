@@ -22,6 +22,12 @@
 - `look for this later` marks a note that should be revisited. Use that exact phrase in the note.
 - When the user asks for the look-for-later items, list every note carrying that flag across `reasoning/` and `todo.md`, each with the open question and the current choice.
 
+## Writing
+
+- Summarise the user's reasoning into short bullet points.
+- Do not add, conclude, or invent anything beyond what the user said. Do not tidy their thinking into a conclusion.
+- Never use em dashes. Use commas, colons, or full stops.
+
 ## Layout
 
 - `todo.md` — current work, done items, open and resolved issues.
