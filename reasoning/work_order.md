@@ -43,11 +43,11 @@ Built: 16 rows.
 | scrap_reason_id | Production.ScrapReason |
 | name | Production.ScrapReason |
 
-Note: scrap reason is literally just a name, and only 729 of 72,591 work orders carry one. Chained it into its own dimension anyway — it is not a snowflake, it is standalone and it is reused. **look for this later.**
+Note: scrap reason is literally just a name, and only 729 of 72,591 work orders carry one. Chained it into its own dimension anyway: it is not a snowflake, it is standalone and it is reused. **look for this later.**
 
 ## Fact table
 
-`fact_work_order` — built: 72,591 rows.
+`fact_work_order`: built, 72,591 rows.
 
 | column | source |
 |---|---|

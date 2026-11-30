@@ -35,7 +35,7 @@ One row per customer order line: a customer buying a specific product from a sal
 
 Built: 121,317 rows.
 
-Note: `salesperson_sk` points at `dim_employee.employee_sk` — there is no separate `dim_salesperson`; the 17 salespeople are rows in `dim_employee`.
+Note: `salesperson_sk` points at `dim_employee.employee_sk`. There is no separate `dim_salesperson`; the 17 salespeople are rows in `dim_employee`.
 
 ### From SalesOrderDetail
 
@@ -76,7 +76,7 @@ Built: 19,820 rows, `customer_sk` 1–19,820.
   - PersonType
   - EmailPromotion
 - Flatten `Sales.Store.Name` as **`store_name`**, replacing `StoreID`.
-- **Note: `store_name` is not unique** — 635 names appear twice (one store-only row and one dual row per store).
+- **Note: `store_name` is not unique**: 635 names appear twice (one store-only row and one dual row per store).
   - This is not a problem: the dimension is standalone, and the fact identifies the customer by `CustomerID`, so the name is descriptive context only. Having the name is what matters.
 - Territory is not in this dimension; it comes from `SalesOrderHeader` in the fact.
 - Drop: TerritoryID, AccountNumber, StoreID, rowguid, ModifiedDate.
@@ -108,8 +108,8 @@ Built: 10 rows.
 | SalesLastYear | Sales.SalesTerritory |
 
 Dropped:
-- **CostYTD, CostLastYear** — both are `0.0000` in all 10 rows. The source never populated them, so they carry no information. This might not be the right call if cost data lands later; documented here on purpose so the decision is visible.
-- rowguid, ModifiedDate — source bookkeeping.
+- **CostYTD, CostLastYear**: both are `0.0000` in all 10 rows. The source never populated them, so they carry no information. This might not be the right call if cost data lands later; documented here on purpose so the decision is visible.
+- rowguid, ModifiedDate: source bookkeeping.
 
 Note: `SalesYTD` and `SalesLastYear` are kept as they appear in the source. They are application-maintained snapshots (2019 vintage), not derived from the order facts.
 
@@ -139,8 +139,8 @@ Built: 19,614 rows.
 Two hierarchies flattened into one level: Address → StateProvince → Territory.
 
 Dropped:
-- StateProvinceID and TerritoryID — replaced by the flattened attributes.
-- rowguid, ModifiedDate — dropped at all three levels.
+- StateProvinceID and TerritoryID: replaced by the flattened attributes.
+- rowguid, ModifiedDate: dropped at all three levels.
 
 ## dim_credit_card
 
@@ -156,7 +156,7 @@ Built: 19,118 rows.
 | exp_year | Sales.CreditCard |
 
 Dropped:
-- ModifiedDate — source bookkeeping.
+- ModifiedDate: source bookkeeping.
 
 Note: `card_number` is probably an OLTP artifact and could be dropped. Kept for now.
 
@@ -176,7 +176,7 @@ Built: 13,532 rows.
 | currency_rate_date_key | derived from CurrencyRateDate → dim_date.date_key |
 
 Dropped:
-- ModifiedDate — source bookkeeping.
+- ModifiedDate: source bookkeeping.
 
 Note: this dimension is an outrigger to `dim_date` through `currency_rate_date_key`. Permissible; kept for now under the incremental approach.
 
@@ -198,8 +198,8 @@ Built: 16 rows.
 | max_qty | Sales.SpecialOffer |
 
 Dropped:
-- StartDate, EndDate — replaced by the two date keys.
-- rowguid, ModifiedDate — source bookkeeping.
+- StartDate, EndDate: replaced by the two date keys.
+- rowguid, ModifiedDate: source bookkeeping.
 
 Note: this dimension is an outrigger to `dim_date` through `start_date_key` and `end_date_key`. Permissible; kept for now under the incremental approach.
 
@@ -238,7 +238,7 @@ Notes:
 - Dates are snowflaked to `dim_date` through the three keys. NULL source dates stay NULL.
 - Subcategory and category are flattened to names, and model to a name. Not going deeper (no illustrations, no catalog description).
 - No IDs left except `product_sk` and `product_id`.
-- Unit measure codes: Kimball mentioned something about measurements — local vs global UOM. Revisit.
+- Unit measure codes: Kimball mentioned something about measurements, local vs global UOM. Revisit.
 - Dropped rowguid, ModifiedDate.
 
 ## Reasoning and decisions
@@ -263,7 +263,7 @@ Decision: no separate person dimension. Person attributes and the store name are
 
 ### dim_territory
 
-10 rows. `CostYTD` and `CostLastYear` were dropped because both are `0.0000` in all 10 rows — the source never populated them. This may be the wrong call if cost data ever lands; the decision is recorded so it stays visible. `SalesYTD` and `SalesLastYear` were kept as source snapshots (2019 vintage), not as derived facts.
+10 rows. `CostYTD` and `CostLastYear` were dropped because both are `0.0000` in all 10 rows. The source never populated them. This may be the wrong call if cost data ever lands; the decision is recorded so it stays visible. `SalesYTD` and `SalesLastYear` were kept as source snapshots (2019 vintage), not as derived facts.
 
 ### dim_address
 
@@ -285,7 +285,7 @@ Outrigger to `dim_date` via `start_date_key` and `end_date_key`. Permissible; ke
 
 ### dim_product
 
-Subcategory, category and model are flattened to names. Not going deeper — no illustrations, no catalog description. The three product dates are outriggers to `dim_date`. No IDs remain except `product_sk` and `product_id`. Unit measure codes carry an open question about local vs global UOM.
+Subcategory, category and model are flattened to names. Not going deeper: no illustrations, no catalog description. The three product dates are outriggers to `dim_date`. No IDs remain except `product_sk` and `product_id`. Unit measure codes carry an open question about local vs global UOM.
 
 ### fact_sales_order_detail
 

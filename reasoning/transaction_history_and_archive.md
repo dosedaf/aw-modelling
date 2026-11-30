@@ -12,13 +12,13 @@ This is a joinable fact: `reference_order_id` and `reference_order_line_id` poin
 
 ## Thinking: conformed dimensions
 
-Maybe we can bring conformed dimensions into this so the facts become shareable. Right now the transaction history fact would point at another fact table through the reference order columns — fact into fact. Maybe instead we add dimensions that can be conformed, so the fact joins through shared dimensions rather than through another fact. The transaction history and archive fact would still be there either way.
+Maybe we can bring conformed dimensions into this so the facts become shareable. Right now the transaction history fact would point at another fact table through the reference order columns; that is, fact into fact. Maybe instead we add dimensions that can be conformed, so the fact joins through shared dimensions rather than through another fact. The transaction history and archive fact would still be there either way.
 
-I only know conformed dimensions at a high level: they let facts share the same dimensions so measures can be integrated or compared. I don't know yet whether that is the right move here, or how the reference order columns would fit into it. Not concluded — this is still a thought, not a decision.
+I only know conformed dimensions at a high level: they let facts share the same dimensions so measures can be integrated or compared. I don't know yet whether that is the right move here, or how the reference order columns would fit into it. Not concluded: this is still a thought, not a decision.
 
 ## Thinking: which fact shape
 
-Transaction history and archive reference another fact table — or at least a table that has its own measures. That makes them hard to integrate, because the three target fact tables (sales order, purchase order, work order) have different dimensions.
+Transaction history and archive reference another fact table, or at least a table that has its own measures. That makes them hard to integrate, because the three target fact tables (sales order, purchase order, work order) have different dimensions.
 
 Approaches I thought about:
 
