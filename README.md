@@ -6,7 +6,7 @@ the whole repo is just me applying kimball's modelling techniques to adventure w
 i want to learn dimensional modelling concepts. not querying them.
 
 ### how? 
-agent. the demo video is still on hold. but you can watch my stream, there r tons of videos of me doing this for hours. @improving2005 on yt. you can also watch me reason the whole thing. i use voice dictation so everything is there.
+agent. the demo video is still on hold. but you can watch my stream, there r tons of videos of me doing this for hours. @improving2005 on yt. you can also watch me reason the whole thing. i use voice dictation so everything is there. though my laptop mic sucks so L audio
 
 ### they way the agent work
 1. voice dictation. hex parses them into the text box, enter.
