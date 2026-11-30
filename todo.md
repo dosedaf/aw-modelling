@@ -2,21 +2,19 @@
 
 ## Currently working on
 
-- Production.WorkOrder — grain declared, dimensions and fact next (`reasoning/work_order.md`)
+- (none — WorkOrder finished, next process not chosen)
 
 ## On hold
 
 - Production.TransactionHistory + TransactionHistoryArchive — stopped on the open questions: which fact shape, and whether to integrate through conformed dimensions instead of fact → fact. See `reasoning/transaction_history_and_archive.md`.
 
-## Work order process
+## Work order process (completed)
 
 Done:
 - [x] grain: one row per work order on a specific product
 - [x] reasoning doc created (`reasoning/work_order.md`)
 - [x] dim_scrap_reason (16 rows) — look for this later
-
-Next:
-- [ ] fact_work_order: work_order_sk, work_order_id, product_sk, start/end/due date keys, scrap_reason_sk, order_qty, stocked_qty, scrapped_qty
+- [x] fact_work_order (72,591 rows)
 
 ## Sales order process (completed)
 
@@ -72,7 +70,7 @@ Next:
 3. [ ] HumanResources.JobCandidate
 4. [ ] Production.TransactionHistory — on hold
 5. [ ] Production.TransactionHistoryArchive — on hold
-6. [ ] Production.WorkOrder — working
+6. [x] Production.WorkOrder
 7. [ ] Production.WorkOrderRouting
 8. [x] Purchasing.PurchaseOrderDetail + PurchaseOrderHeader
 9. [x] Sales.SalesOrderDetail + SalesOrderHeader
