@@ -1,14 +1,34 @@
 # AW OLAP: to-do
 
-## Currently working on
+## Business processes
 
-- (none: WorkOrder finished, next process not chosen)
+Current:
+- (nothing right now)
 
-## On hold
+On hold (started, paused):
+- Production.TransactionHistory
+- Production.TransactionHistoryArchive
+  - why: fact shape, and whether to integrate through conformed dimensions instead of fact → fact. See `reasoning/transaction_history_and_archive.md`.
+- Production.WorkOrder: redo the fact, the routing is messing up the transaction history. See `reasoning/fact_work_order_transaction_history.md`.
 
-- Production.TransactionHistory + TransactionHistoryArchive: stopped on the open questions: which fact shape, and whether to integrate through conformed dimensions instead of fact → fact. See `reasoning/transaction_history_and_archive.md`.
+Later (not started):
+- HumanResources.EmployeeDepartmentHistory
+- HumanResources.EmployeePayHistory
+- HumanResources.JobCandidate
+- Production.WorkOrderRouting
+- Sales.SalesPersonQuotaHistory
+- Sales.SalesTerritoryHistory
 
-## Work order process (completed)
+Doubt:
+- Sales.SpecialOffer
+- Sales.ShoppingCartItem
+- Sales.SalesTaxRate
+
+Done:
+- [x] Purchasing.PurchaseOrderDetail + PurchaseOrderHeader
+- [x] Sales.SalesOrderDetail + SalesOrderHeader
+
+## Work order process (on hold)
 
 Done:
 - [x] grain: one row per work order on a specific product
@@ -56,6 +76,7 @@ Next:
 - [ ] size_unit_measure_code / weight_unit_measure_code: Kimball said something about measurement units, local vs global. Revisit.
 - [ ] fact_sales_order_detail allocation drift: freight +1.63, tax −0.0003, total_due +1.65 vs header. Basic math only, slight drift accepted for now.
 - [ ] Transaction history fact shape and integration, on hold. See `reasoning/transaction_history_and_archive.md`.
+- [ ] `fact_purchase_order_detail.product_id` is still the natural key because the fact was built before surrogate keys were introduced. Change it to `product_sk`.
 
 ## Resolved issues
 
@@ -63,19 +84,3 @@ Next:
 - [x] dim_currency_rate → dim_date is an outrigger dimension. Permissible, not harmful; probably can be fixed later. Keeping it for now because we're doing the incremental approach.
 - [x] dim_special_offer → dim_date (start_date_key, end_date_key) is an outrigger dimension. Same: permissible, not harmful, fix later, keeping it for now.
 
-## Processes (in order, as observed)
-
-1. [ ] HumanResources.EmployeeDepartmentHistory
-2. [ ] HumanResources.EmployeePayHistory
-3. [ ] HumanResources.JobCandidate
-4. [ ] Production.TransactionHistory: on hold
-5. [ ] Production.TransactionHistoryArchive: on hold
-6. [x] Production.WorkOrder
-7. [ ] Production.WorkOrderRouting
-8. [x] Purchasing.PurchaseOrderDetail + PurchaseOrderHeader
-9. [x] Sales.SalesOrderDetail + SalesOrderHeader
-10. [ ] Sales.SalesPersonQuotaHistory
-11. [ ] Sales.SalesTaxRate
-12. [ ] Sales.SalesTerritoryHistory
-13. [ ] Sales.ShoppingCartItem
-14. [ ] Sales.SpecialOffer
