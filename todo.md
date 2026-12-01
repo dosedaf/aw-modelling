@@ -9,7 +9,6 @@ On hold (started, paused):
 - (nothing right now)
 
 Later (not started):
-- HumanResources.EmployeePayHistory
 - HumanResources.JobCandidate
 - Sales.SalesPersonQuotaHistory
 - Sales.SalesTerritoryHistory
@@ -29,6 +28,7 @@ Done:
 - [x] dim_shift (3 rows)
 - [x] dim_department (16 rows)
 - [x] fact_employee_department_history (296 rows, factless)
+- [x] fact_employee_pay_history (316 rows)
 
 ## Work order process (on hold)
 
