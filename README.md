@@ -15,4 +15,4 @@ agent. the demo video is still on hold. but you can watch my stream, there r ton
 ### won't this hurt my reasoning?
 no. i do not ask the agent to think for me. i told them to query for me. i might ask some questions, but mostly it's for definition / prerequisites. i do all the reasoning myself.
 
-### hours put into the project last this readme updated : 18hrs
+### hours put into the project last this readme updated : 21 hours
