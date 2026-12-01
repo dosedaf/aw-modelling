@@ -198,3 +198,95 @@ Options considered:
 - B: give it its own dimension. Chosen for now: it is not a snowflake, it is standalone and it is reused.
 
 Resolution: B for now. Not harmful, but **look for this later.**
+
+---
+
+## 2026-12-01: Transaction history dimensions: drill-across, conformance, all or only the important ones
+
+Process: transaction history and archive, specifically `fact_sales_order_transaction_history`
+Status: resolved
+
+Raw session: [session_2026-12-01_transaction_history_drill_across.md](session_2026-12-01_transaction_history_drill_across.md)
+
+What's confusing:
+
+- `Production.TransactionHistory` is still in the source system. It has `ReferenceOrderID` and `TransactionType` (W/P/S), so the same column points at a different table depending on the type. A fact pointing at a fact.
+- The referenced order tables are already built as facts in OLAP: `fact_purchase_order_detail`, `fact_sales_order_detail`, `fact_work_order`. Transaction history is not built.
+- Transaction history has no dimensions of its own. Only the reference key, the type, the date, the product, `Quantity` and `ActualCost`.
+- Without the referenced order, a transaction history row cannot say who bought, from whom, in what territory, at what currency. Something has to be brought in.
+- The open question: bring in every dimension the source order tables can supply, or only the ones that look important, customer and salesperson.
+
+The moments it turned, in the user's words:
+
+- Turn 1, on the setup: "it's like a soon to be fact table is pointing to soon to be fact table".
+- Turn 1, on why no project context: "that's going to ... overshadow my thinking process".
+- Turn 3, on conformance: "I just think every single thing is conformed like those two literally means the same thing".
+- Turn 4, on the layer mistake: "I don't understand the joint ... transaction history to the fact the table because those two are not in the same place".
+- Turn 6, on the grain: "will it hurt the grain though like the grain will just change to like an order to a salesperson right".
+
+Realizations, in the order they happened:
+
+1. Drill-across is not "join the two facts and sum". Each fact is aggregated to the common grain in its own subquery first, then joined on the conformed keys, then summed. Join first and it double counts.
+2. Conformance is narrower than "same column name": same members, same keys. Only the intersection of the two dimension sets can be drilled across. The conformed set is capped by the poorest participant.
+3. Fact grain and query grain are different things. Fact grain is fixed by the model. Query grain is the group-by of one result set. Drill-across picks a level of the second, it never changes the first.
+4. A dimension key changes the grain only when it is many-valued relative to the event. A 1:1 key is context and does not multiply rows.
+5. Therefore removing a dimension key does not change the grain and never merges rows, because the degenerate key still separates them. What it removes is a question and a drill-across path, permanently.
+6. "Import" means carrying a foreign key, not copying attributes. One column each.
+7. Transaction history has measures, so it is a fact and not an event dimension. Checked before the design could go further.
+8. `Quantity` on transaction history and `Quantity` on the order fact are not automatically redundant. It depends on the grain and on the capture moment. If both are line grain but captured at different times they can still differ. Never sum both in the same query.
+9. `ActualCost` is missing from at least one of the referenced order facts. For that type it is not derivable, so transaction history's `ActualCost` is genuinely its own measure. The three subtype facts are asymmetric in measures, and that is accepted.
+10. No supertype is being built. Three separate subtype facts, one per type. That is the point of the split: it removes the polymorphic reference.
+11. "Everything is conformed because transaction history points at the order" mixes two different things. `ReferenceOrderID` is a degenerate dimension, not a conformed dimension. Conformance only begins with customer, salesperson and the rest.
+12. The decisive correction: transaction history is in the source system, the facts are in OLAP. There is no transaction-history-to-fact join at all. The reference is resolved at ETL time against the source order header and detail, which yields natural keys, which are then looked up in the existing OLAP dimensions.
+13. So conformance is produced by both facts resolving their natural keys against the same OLAP dimension tables. Not by the pointer, and not by importing from the other fact.
+14. Why take every dimension and not only customer and salesperson: carrying one key costs a column and no rows. Dropping one costs a reload to restore and closes a drill-across path. The only dimension not to take is one finer than the transaction row, because that fans out and double counts.
+
+Where the agent drifted (lost context):
+
+- Turn 1 assumed a drill-across between two built facts, because the words "fact table" were used. Transaction history was still in the source system. That assumption produced a whole answer at the wrong layer.
+- Assumed the three subtype facts would be reassembled into a supertype, and argued about ragged unions. The user was not building a supertype.
+- Invented a "same table, archived" temporal-state framing. The later context ruled it out: transaction history is a source ledger that references orders, not an archive of the order fact.
+- Explained that conformance requires reusing `dim_customer`, as if building a second customer dimension were a real option. To the user this was obvious and read as being talked down to.
+- Produced an order-of-operations list that was not asked for, which buried the one thing that was asked: why take all dimensions.
+- Kept offering option menus when the user asked for a reason.
+- Root cause: the user deliberately withheld project context in turn 1 so the project's own reasoning would not steer the discussion. The agent filled the gap with generic dimensional-modelling assumptions instead of asking the one question that mattered: is transaction history in the source system or already in OLAP.
+- The second miss: even after the user said "I am not trying to make a super type", the earlier supertype framing kept shaping the answer.
+
+Options considered:
+
+- A: keep fact-to-fact references. Rejected: the pointer is the problem being solved.
+- B: flatten every referenced fact's attributes into transaction history. Rejected: duplicates the facts and still needs the pointer.
+- C: build one conformed order header dimension that all three order types roll up to, with type as an attribute, then have transaction history and the three facts reference it. Textbook fix for a polymorphic reference. Not chosen. The user does not want a supertype. The price is per-type availability and no single resolver for `ReferenceOrderID`.
+- D: split transaction history into three subtype facts, one per type. Chosen. Purchase order is built, sales order is the one being built.
+- D1: import only customer and salesperson. Loses territory, currency, address, and every drill-across that needs them.
+- D2: import every dimension available at the transaction row's grain. Chosen.
+
+Resolution:
+
+- `fact_sales_order_transaction_history` is a subtype fact, one row per transaction history record (`ReferenceOrderLineID` is present, so line grain).
+- Dimensions are harvested from the source `SalesOrderHeader` and `SalesOrderDetail` at ETL time, not from `fact_sales_order_detail`, and each natural key is resolved against the existing OLAP dimension.
+- Take every dimension available at that grain, not only customer and salesperson. The grain argument does not require it, the permanence argument does. Carrying is one column, dropping is a reload and a closed join path.
+- The only exclusion is a dimension finer than the transaction row, because it multiplies rows.
+- `Quantity` stays. It is the ledger value, not a duplicate of the order fact's quantity. It must never be summed together with the order fact's quantity in the same query.
+- `ActualCost` stays. Where the referenced order fact lacks it, it is transaction history's own measure. The asymmetry across the three subtype facts is accepted.
+- No supertype and no conformed order dimension. `ReferenceOrderID` stays a degenerate key with no resolver.
+
+Left open:
+
+- `reasoning/fact_sales_order_transaction_history.md` still says "Candidate imports: customer, salesperson, territory. Starting with customer and salesperson only." That contradicts this resolution. Not edited in this session. **look for this later.**
+- The same doc declares the grain as "a customer buying a specific product from a salesperson", which is the `fact_sales_order_detail` grain, not the transaction record grain. The session used the transaction record grain. Conflict, not resolved. **look for this later.**
+- `reference_order_id` and `reference_order_line_id` are currently dropped after the join, so the degenerate key does not survive into the built fact. That closes the by-order link between the transaction fact and the order fact. Not discussed in the session. **look for this later.**
+- Whether the purchase order subtype should be re-checked against the same all-dims rule. It already carries most of them, but the rule was not restated for it.
+
+---
+
+## 2026-12-01 — Dimension key naming
+
+Process: all
+Status: open
+
+What's confusing: three suffixes are in use. Surrogate keys use `_sk`, natural keys use `_id`, and date keys use `_key`. Nothing says which one a column is unless you already know.
+
+Options considered:
+
+Resolution: none. Decide a consistent convention.
