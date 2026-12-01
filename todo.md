@@ -77,10 +77,13 @@ Next:
 - [ ] fact_sales_order_detail allocation drift: freight +1.63, tax −0.0003, total_due +1.65 vs header. Basic math only, slight drift accepted for now.
 - [ ] Transaction history fact shape and integration, on hold. See `reasoning/transaction_history_and_archive.md`.
 - [ ] `fact_purchase_order_detail.product_id` is still the natural key because the fact was built before surrogate keys were introduced. Change it to `product_sk`.
+- [ ] Inconsistent dimension key naming: surrogate keys use `_sk`, natural keys use `_id`, date keys use `_key`. Decide a consistent convention.
+- [ ] `fact_purchase_order_transaction_history` still has `transaction_type`, while `fact_sales_order_transaction_history` dropped it. Decide whether to keep or drop.
 
 ## Resolved issues
 
 - [x] dim_address flattening. Fixed-depth hierarchy: address → state province → territory. Missing territory key → territory null; missing state province → both null. Not ragged, so nulls are fine. Flattened attributes keep the source table order: state province block in StateProvince order, territory block in SalesTerritory order.
 - [x] dim_currency_rate → dim_date is an outrigger dimension. Permissible, not harmful; probably can be fixed later. Keeping it for now because we're doing the incremental approach.
 - [x] dim_special_offer → dim_date (start_date_key, end_date_key) is an outrigger dimension. Same: permissible, not harmful, fix later, keeping it for now.
+- [x] Transaction history dimensions: import every dimension available at the transaction row's grain, not only customer and salesperson. Importing means resolving natural keys from the source order header/detail against the existing OLAP dimensions at ETL time, not reading them from the order fact. Dropping a dimension does not change the grain; it removes a question and closes a drill-across path. The only exclusion is a dimension finer than the transaction row. `Quantity` is the ledger value and must never be summed with the order fact's quantity in the same query. `ActualCost` stays as transaction history's own measure where the order fact lacks it. No supertype, no conformed order dimension. See `reasoning/struggles.md` 2026-12-01 and `reasoning/session_2026-12-01_transaction_history_drill_across.md`.
 
