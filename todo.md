@@ -3,7 +3,7 @@
 ## Business processes
 
 Current:
-- HumanResources.EmployeeDepartmentHistory: template created. See `reasoning/employee_department_history.md`.
+- (nothing right now)
 
 On hold (started, paused):
 - (nothing right now)
@@ -26,6 +26,9 @@ Done:
 - [x] Sales transaction history fact (121,317 rows)
 - [x] Production.WorkOrderRouting (67,131 rows)
 - [x] Work order transaction history fact (72,591 rows)
+- [x] dim_shift (3 rows)
+- [x] dim_department (16 rows)
+- [x] fact_employee_department_history (296 rows, factless)
 
 ## Work order process (on hold)
 
@@ -77,6 +80,7 @@ Next:
 - `fact_sales_order_transaction_history` grain conflict: the MD says "a customer buying a specific product from a salesperson", which is the order line grain, not the transaction record grain. Not resolved.
 - Transaction history subtype facts drop `reference_order_id` and `reference_order_line_id` after the join, so the by-order link is closed. Not resolved.
 - `fact_work_order_transaction_history` does not import `ScrapReasonID` from the work order. May matter for drill across. look for this later.
+- Outrigger dimensions (`dim_currency_rate`, `dim_special_offer`, `dim_product`) point at `dim_date`. Not sure it is the right call, this is just the reasoning for now.
 
 ## Issues
 

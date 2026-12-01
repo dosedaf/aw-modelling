@@ -316,3 +316,18 @@ What's confusing: is `work_order_id` the natural key, or does the key need to re
 Options considered:
 
 Resolution: `work_order_id` for now, revisit.
+
+---
+
+## 2026-12-01 — EmployeeDepartmentHistory: fact, dimension, or type 2?
+
+Process: employee department history
+Status: resolved
+
+What's confusing: the table has no measures, so is it a fact, a dimension, or the source for a type 2 `dim_employee`?
+
+Options considered:
+- A: build it as a type 2 version of `dim_employee`, with valid from and valid to. Deferred to a later version of the project.
+- B: build it as a standalone factless fact table, one row per assignment interval. Chosen for v1.
+
+Resolution: B for now. The type 2 `dim_employee` idea is recorded in `reasoning/dim_employee.md` and in `reasoning/employee_department_history.md`.
