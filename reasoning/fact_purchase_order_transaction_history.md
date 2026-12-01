@@ -11,7 +11,6 @@ One row represents a transaction history record of an employee buying a specific
 | transaction_id | natural key |
 | purchase_order_transaction_sk | surrogate key, generated |
 | transaction_date_key | date key to dim_date |
-| transaction_type | standalone column for now, possibly a key to a dimension later |
 | vendor_id | PurchaseOrderHeader.VendorID → dim_vendor |
 | ship_method_id | PurchaseOrderHeader.ShipMethodID → dim_ship_method |
 | employee_id | PurchaseOrderHeader.EmployeeID → dim_employee |
@@ -35,6 +34,7 @@ The purchase order side is two source tables, header and detail. Both are needed
 
 ## Dropped
 
+- transaction_type
 - modified_date
 - reference_order_id
 - reference_order_line_id
@@ -48,7 +48,6 @@ The purchase order side is two source tables, header and detail. Both are needed
 | purchase_order_transaction_sk | generated |
 | transaction_id | TransactionHistory / Archive |
 | transaction_date_key | TransactionDate → dim_date |
-| transaction_type | TransactionType (P) |
 | vendor_id | PurchaseOrderHeader.VendorID |
 | ship_method_id | PurchaseOrderHeader.ShipMethodID |
 | employee_id | PurchaseOrderHeader.EmployeeID |

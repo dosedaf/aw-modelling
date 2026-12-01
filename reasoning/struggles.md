@@ -290,3 +290,29 @@ What's confusing: three suffixes are in use. Surrogate keys use `_sk`, natural k
 Options considered:
 
 Resolution: none. Decide a consistent convention.
+
+---
+
+## 2026-12-01 — Work order routing grain and ProductID
+
+Process: work order routing
+Status: open
+
+What's confusing: does ProductID belong in the grain? Not sure what defines a grain here, whether it comes from the dimensions or from the key. If it comes from the key, the grain is right, because the routing already carries the context.
+
+Options considered:
+
+Resolution: none.
+
+---
+
+## 2026-12-01 — Work order routing natural key
+
+Process: work order routing
+Status: open
+
+What's confusing: is `work_order_id` the natural key, or does the key need to revolve around the operations? Probably an operation key, but not sure.
+
+Options considered:
+
+Resolution: `work_order_id` for now, revisit.

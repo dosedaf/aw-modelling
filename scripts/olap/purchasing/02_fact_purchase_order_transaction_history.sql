@@ -18,7 +18,6 @@ SELECT
     row_number() OVER (ORDER BY t.TransactionID) AS purchase_order_transaction_sk,
     t.TransactionID AS transaction_id,
     CAST(strftime(t.TransactionDate, '%Y%m%d') AS INTEGER) AS transaction_date_key,
-    t.TransactionType AS transaction_type,
     h.VendorID AS vendor_id,
     h.ShipMethodID AS ship_method_id,
     h.EmployeeID AS employee_id,
