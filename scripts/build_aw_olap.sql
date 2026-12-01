@@ -46,5 +46,6 @@ ATTACH 'db/oltp.duckdb' AS oltp (READ_ONLY);
 .read scripts/olap/production/02_fact_work_order_routing.sql
 .read scripts/olap/production/03_fact_work_order_transaction_history.sql
 
+.read scripts/olap/human_resources/01_fact_employee_department_history.sql
 
 DETACH oltp;
