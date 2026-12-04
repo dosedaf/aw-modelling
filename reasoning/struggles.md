@@ -331,3 +331,60 @@ Options considered:
 - B: build it as a standalone factless fact table, one row per assignment interval. Chosen for v1.
 
 Resolution: B for now. The type 2 `dim_employee` idea is recorded in `reasoning/dim_employee.md` and in `reasoning/employee_department_history.md`.
+
+---
+
+## 2026-12-02 — Special offer: dimension or fact?
+
+Process: sales order
+Status: resolved
+
+What's confusing: `Sales.SpecialOffer` is built as `dim_special_offer`, but it may be a fact table instead.
+
+Options considered:
+
+Resolution: it is a dimension. `discount_pct`, `min_qty` and `max_qty` are descriptive context, not measures.
+
+---
+
+## 2026-12-02 — Salesperson: separate dimension
+
+Process: sales
+Status: resolved
+
+What's confusing: should salesperson attributes live on `dim_employee` or in their own dimension?
+
+Options considered:
+- A: add salesperson columns to `dim_employee`. Rejected: only 17 of 290 employees are salespeople, so most rows would be null.
+- B: separate `dim_salesperson`, same natural key, different role. Chosen.
+
+Resolution: B. No Kimball citation, this is a personal call. `dim_salesperson` is not built yet.
+
+---
+
+## 2026-12-02 — Salesperson reversed: looks like a fact
+
+Process: sales
+Status: open
+
+What's confusing: `Sales.SalesPerson` carries SalesQuota, Bonus, CommissionPct, SalesYTD and SalesLastYear, plus TerritoryID. That looks like a fact or snapshot, not a dimension.
+
+Options considered:
+
+Resolution: on hold. The earlier decision to build `dim_salesperson` is not acted on.
+
+---
+
+## 2026-12-02 — Sales reason bridge fans out the sales fact
+
+Process: sales
+Status: open
+
+What's confusing: `SalesOrderHeaderSalesReason` is many to one order, but `fact_sales_order_detail` is at line grain. Joining duplicates lines for orders with 2 or 3 reasons.
+
+Options considered:
+- A: join anyway, accept fan-out. Rejected, measures double count.
+- B: pick one reason per order, keep one FK.
+- C: separate factless fact at order and reason grain.
+
+Resolution: on hold.
