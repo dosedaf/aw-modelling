@@ -174,11 +174,15 @@ Built: 13,532 rows.
 | average_rate | Sales.CurrencyRate |
 | end_of_day_rate | Sales.CurrencyRate |
 | currency_rate_date_key | derived from CurrencyRateDate → dim_date.date_key |
+| currency_name | Sales.Currency.Name, via ToCurrencyCode |
+| country_region_name | Sales.CountryRegionCurrency → Person.CountryRegion, aggregated per currency code |
 
 Dropped:
 - ModifiedDate: source bookkeeping.
 
 Note: this dimension is an outrigger to `dim_date` through `currency_rate_date_key`. Permissible; kept for now under the incremental approach.
+
+Note: region names are aggregated with `string_agg`, because one currency can map to many regions (EUR maps to 12). A direct join would fan out the dimension.
 
 ## dim_special_offer
 
