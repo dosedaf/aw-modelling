@@ -36,6 +36,7 @@ ATTACH 'db/oltp.duckdb' AS oltp (READ_ONLY);
 -- Sales.
 .read scripts/olap/sales/01_fact_sales_order_detail.sql
 .read scripts/olap/sales/02_fact_sales_order_transaction_history.sql
+.read scripts/olap/sales/03_fact_sales_person_quota_history.sql
 
 -- Purchasing.
 .read scripts/olap/purchasing/01_fact_purchase_order_detail.sql

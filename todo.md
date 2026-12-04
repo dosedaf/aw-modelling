@@ -6,15 +6,13 @@ Current:
 - (nothing right now)
 
 On hold (started, paused):
-- (nothing right now)
+- HumanResources.JobCandidate: probably not needed. Parked.
 
 Later (not started):
-- HumanResources.JobCandidate
-- Sales.SalesPersonQuotaHistory
 - Sales.SalesTerritoryHistory
+- Production.BillOfMaterials
 
 Doubt:
-- Sales.SpecialOffer
 - Sales.ShoppingCartItem
 - Sales.SalesTaxRate
 
@@ -29,6 +27,7 @@ Done:
 - [x] dim_department (16 rows)
 - [x] fact_employee_department_history (296 rows, factless)
 - [x] fact_employee_pay_history (316 rows)
+- [x] fact_sales_person_quota_history (163 rows)
 
 ## Work order process (on hold)
 
@@ -86,11 +85,14 @@ Next:
 
 - [ ] Shared party key under different names: `Person.BusinessEntityID`, `Sales.Customer.PersonID`, `Sales.Customer.StoreID`, `HumanResources.Employee.BusinessEntityID`, `Sales.SalesPerson.BusinessEntityID`, `Purchasing.Vendor.BusinessEntityID`, `Sales.Store.BusinessEntityID`. Same value domain, different column names. Decide a consistent rule.
 - [ ] SalesPerson: what the fuck is a salesperson, and what are SalesQuota, SalesYTD and SalesLastYear doing there? Are they measurements, or just descriptive context for what the salesperson has done? No idea yet. Feels unsafe, come back to it.
+- [ ] SalesPerson as a separate dimension from employee? Same natural key, same person, different role. A salesperson is an employee, but an employee is not necessarily a salesperson. Adding salesperson columns to `dim_employee` would leave many null rows, 17 salespeople out of 290 employees.
 - [ ] size_unit_measure_code / weight_unit_measure_code: Kimball said something about measurement units, local vs global. Revisit.
 - [ ] fact_sales_order_detail allocation drift: freight +1.63, tax −0.0003, total_due +1.65 vs header. Basic math only, slight drift accepted for now.
 - [ ] `fact_purchase_order_detail.product_id` is still the natural key because the fact was built before surrogate keys were introduced. Change it to `product_sk`.
 
 ## Resolved issues
+
+- [x] `Sales.SpecialOffer` is a dimension, not a fact. `discount_pct`, `min_qty`, `max_qty` are descriptive context, not measures.
 
 - [x] Dimension key naming: surrogate keys use `_sk`, natural keys keep `_id`, date keys use `_key`. Documented convention, no rename.
 - [x] `fact_purchase_order_transaction_history.transaction_type` dropped, matching the sales subtype fact.
