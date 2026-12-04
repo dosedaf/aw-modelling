@@ -9,7 +9,6 @@ On hold (started, paused):
 - HumanResources.JobCandidate: probably not needed. Parked.
 
 Later (not started):
-- Sales.SalesTerritoryHistory
 - Production.BillOfMaterials
 
 Doubt:
@@ -28,6 +27,7 @@ Done:
 - [x] fact_employee_department_history (296 rows, factless)
 - [x] fact_employee_pay_history (316 rows)
 - [x] fact_sales_person_quota_history (163 rows)
+- [x] fact_sales_territory_history (17 rows, factless)
 
 ## Work order process (on hold)
 
