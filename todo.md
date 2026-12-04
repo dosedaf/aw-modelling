@@ -6,7 +6,7 @@ Current:
 - (nothing right now)
 
 On hold (started, paused):
-- HumanResources.JobCandidate: probably not needed. Parked.
+- (nothing right now)
 
 Later (not started):
 - Production.BillOfMaterials
@@ -28,6 +28,8 @@ Done:
 - [x] fact_employee_pay_history (316 rows)
 - [x] fact_sales_person_quota_history (163 rows)
 - [x] fact_sales_territory_history (17 rows, factless)
+- [x] fact_job_candidate (13 rows, factless)
+- [x] fact_product_vendor (460 rows)
 
 ## Work order process (on hold)
 
@@ -80,12 +82,13 @@ Next:
 - Transaction history subtype facts drop `reference_order_id` and `reference_order_line_id` after the join, so the by-order link is closed. Not resolved.
 - `fact_work_order_transaction_history` does not import `ScrapReasonID` from the work order. May matter for drill across. look for this later.
 - Outrigger dimensions (`dim_currency_rate`, `dim_special_offer`, `dim_product`) point at `dim_date`. Not sure it is the right call, this is just the reasoning for now.
+- `ProductVendor`: standard_price, min/max/on-order quantities and lead time may be descriptive context rather than measures, depending on whether we aggregate. look for this later.
 
 ## Issues
 
 - [ ] Shared party key under different names: `Person.BusinessEntityID`, `Sales.Customer.PersonID`, `Sales.Customer.StoreID`, `HumanResources.Employee.BusinessEntityID`, `Sales.SalesPerson.BusinessEntityID`, `Purchasing.Vendor.BusinessEntityID`, `Sales.Store.BusinessEntityID`. Same value domain, different column names. Decide a consistent rule.
 - [ ] SalesPerson: what the fuck is a salesperson, and what are SalesQuota, SalesYTD and SalesLastYear doing there? Are they measurements, or just descriptive context for what the salesperson has done? No idea yet. Feels unsafe, come back to it.
-- [ ] SalesPerson as a separate dimension from employee? Same natural key, same person, different role. A salesperson is an employee, but an employee is not necessarily a salesperson. Adding salesperson columns to `dim_employee` would leave many null rows, 17 salespeople out of 290 employees.
+- [ ] `Sales.SalesPerson` may be a fact, not a dimension. It carries SalesQuota, Bonus, CommissionPct, SalesYTD, SalesLastYear and a TerritoryID. On hold, no brain for it right now.
 - [ ] size_unit_measure_code / weight_unit_measure_code: Kimball said something about measurement units, local vs global. Revisit.
 - [ ] fact_sales_order_detail allocation drift: freight +1.63, tax −0.0003, total_due +1.65 vs header. Basic math only, slight drift accepted for now.
 - [ ] `fact_purchase_order_detail.product_id` is still the natural key because the fact was built before surrogate keys were introduced. Change it to `product_sk`.
