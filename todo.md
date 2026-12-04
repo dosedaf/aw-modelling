@@ -30,6 +30,10 @@ Done:
 - [x] fact_sales_territory_history (17 rows, factless)
 - [x] fact_job_candidate (13 rows, factless)
 - [x] fact_product_vendor (460 rows)
+- [x] dim_sales_reason (10 rows)
+- [x] fact_sales_order_reason (27,647 rows, factless)
+- [x] fact_product_special_offer (538 rows, factless)
+- [x] fact_product_cost_history (395 rows)
 
 ## Work order process (on hold)
 
@@ -83,6 +87,7 @@ Next:
 - `fact_work_order_transaction_history` does not import `ScrapReasonID` from the work order. May matter for drill across. look for this later.
 - Outrigger dimensions (`dim_currency_rate`, `dim_special_offer`, `dim_product`) point at `dim_date`. Not sure it is the right call, this is just the reasoning for now.
 - `ProductVendor`: standard_price, min/max/on-order quantities and lead time may be descriptive context rather than measures, depending on whether we aggregate. look for this later.
+- `fact_sales_order_reason`: `sales_order_id` is a natural key from the order header, not a dimension key, and there is no header-grain fact. Probably wrong. look for this later.
 
 ## Issues
 
