@@ -2,15 +2,15 @@
 
 How much of each source schema is used by the OLAP build.
 
-43 of 68 used. Counting the 6 tables marked not needed in analytics as handled: 49 of 68, 72%.
+43 of 62 used, 69%. Tables marked not needed in analytics are excluded from the total.
 
 ## Not done
 
-### HumanResources (0 of 6 not done)
+### HumanResources (0 not done of 6)
 
 - none
 
-### Person (9 of 13 not done)
+### Person (5 not done of 9)
 
 - [ ] AddressType (6)
 - [ ] BusinessEntity (20,777)
@@ -22,7 +22,7 @@ How much of each source schema is used by the OLAP build.
 - [ ] ~~PersonPhone (19,972)~~ (not needed in analytics)
 - [ ] ~~PhoneNumberType (3)~~ (not needed in analytics)
 
-### Production (14 of 25 not done)
+### Production (14 not done of 25)
 
 - [ ] BillOfMaterials (2,679)
 - [ ] Culture (8)
@@ -39,11 +39,11 @@ How much of each source schema is used by the OLAP build.
 - [ ] ProductReview (4)
 - [ ] UnitMeasure (38)
 
-### Purchasing (0 of 5 not done)
+### Purchasing (0 not done of 5)
 
 - none
 
-### Sales (2 of 19 not done)
+### Sales (0 not done of 17)
 
 - [ ] ~~PersonCreditCard (19,118)~~ (not needed in analytics)
 - [ ] ~~ShoppingCartItem (3)~~ (not needed in analytics)
@@ -59,7 +59,7 @@ How much of each source schema is used by the OLAP build.
 - [x] JobCandidate (13)
 - [x] Shift (3)
 
-### Person (4 of 13 done)
+### Person (4 of 9 done)
 
 - [x] Address (19,614)
 - [x] CountryRegion (238)
@@ -88,7 +88,7 @@ How much of each source schema is used by the OLAP build.
 - [x] ShipMethod (5)
 - [x] Vendor (104)
 
-### Sales (17 of 19 done)
+### Sales (17 of 17 done)
 
 - [x] CountryRegionCurrency (109)
 - [x] CreditCard (19,118)
