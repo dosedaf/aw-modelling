@@ -11,7 +11,7 @@ One row represents a salesperson's quota history.
 | column | role |
 |---|---|
 | sales_person_quota_history_sk | surrogate key, generated |
-| salesperson_sk | BusinessEntityID → the salesperson dimension, which is still unresolved (employee or separate salesperson) |
+| employee_sk | BusinessEntityID → the salesperson dimension, which is still unresolved (employee or separate salesperson) |
 | quota_date_key | QuotaDate → dim_date |
 
 ## Measures
@@ -36,7 +36,7 @@ One row represents a salesperson's quota history.
 | column | source |
 |---|---|
 | sales_person_quota_history_sk | generated |
-| salesperson_sk | SalesPersonQuotaHistory.BusinessEntityID → dim_employee |
+| employee_sk | SalesPersonQuotaHistory.BusinessEntityID → dim_employee |
 | quota_date_key | QuotaDate → dim_date |
 | sales_quota | SalesPersonQuotaHistory.SalesQuota |
 

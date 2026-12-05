@@ -35,7 +35,7 @@ One row per customer order line: a customer buying a specific product from a sal
 
 Built: 121,317 rows.
 
-Note: `salesperson_sk` points at `dim_employee.employee_sk`. There is no separate `dim_salesperson`; the 17 salespeople are rows in `dim_employee`.
+Note: `employee_sk` points at `dim_employee.employee_sk`. There is no separate `dim_salesperson`; the 17 salespeople are rows in `dim_employee`.
 
 ### From SalesOrderDetail
 
@@ -124,12 +124,14 @@ Built: 19,614 rows.
 | address_line1 | Person.Address |
 | address_line2 | Person.Address |
 | city | Person.Address |
+| state_province_id | Person.StateProvince (lineage) |
 | state_province_code | Person.StateProvince |
 | country_region_code | Person.StateProvince |
 | is_only_state_province_flag | Person.StateProvince |
 | state_province_name | Person.StateProvince |
 | postal_code | Person.Address |
 | spatial_location | Person.Address |
+| territory_id | Sales.SalesTerritory (lineage) |
 | territory_name | Sales.SalesTerritory |
 | territory_country_region_code | Sales.SalesTerritory |
 | territory_group | Sales.SalesTerritory |
@@ -293,7 +295,7 @@ Subcategory, category and model are flattened to names. Not going deeper: no ill
 
 ### fact_sales_order_detail
 
-Grain is one order line: 121,317 rows. `salesperson_sk` points at `dim_employee` because there is no separate `dim_salesperson`; the 17 salespeople are employees.
+Grain is one order line: 121,317 rows. `employee_sk` points at `dim_employee` because there is no separate `dim_salesperson`; the 17 salespeople are employees.
 
 `TaxAmt` and `Freight` are allocated by each line's share of `LineTotal`. The allocation is basic math with per-line rounding, so the totals drift slightly from the header:
 

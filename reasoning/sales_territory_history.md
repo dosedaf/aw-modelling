@@ -9,7 +9,7 @@ One row represents a salesperson's territory history.
 | column | role |
 |---|---|
 | sales_territory_history_sk | surrogate key, generated |
-| salesperson_sk | BusinessEntityID → salesperson |
+| employee_sk | BusinessEntityID → salesperson |
 | territory_sk | TerritoryID → dim_territory |
 | start_date_key | StartDate → dim_date |
 | end_date_key | EndDate → dim_date |
@@ -34,7 +34,7 @@ None. Factless fact table.
 | column | source |
 |---|---|
 | sales_territory_history_sk | generated |
-| salesperson_sk | SalesTerritoryHistory.BusinessEntityID → dim_employee |
+| employee_sk | SalesTerritoryHistory.BusinessEntityID → dim_employee |
 | territory_sk | SalesTerritoryHistory.TerritoryID → dim_territory |
 | start_date_key | StartDate → dim_date |
 | end_date_key | EndDate → dim_date, NULL while the interval is open |

@@ -13,7 +13,7 @@ A transaction history record of a customer buying a specific product from a sale
 | product_sk | SalesOrderDetail.ProductID / TransactionHistory.ProductID → dim_product |
 | transaction_date_key | TransactionDate → dim_date, combined with the order date, same date dimension |
 | customer_sk | SalesOrderHeader.CustomerID → dim_customer |
-| salesperson_sk | SalesOrderHeader.SalesPersonID → dim_employee |
+| employee_sk | SalesOrderHeader.SalesPersonID → dim_employee |
 | territory_sk | SalesOrderHeader.TerritoryID → dim_territory |
 | bill_to_address_sk | SalesOrderHeader.BillToAddressID → dim_address |
 | ship_to_address_sk | SalesOrderHeader.ShipToAddressID → dim_address |
@@ -57,7 +57,7 @@ A transaction history record of a customer buying a specific product from a sale
 | product_sk | TransactionHistory.ProductID → dim_product |
 | transaction_date_key | TransactionDate → dim_date |
 | customer_sk | SalesOrderHeader.CustomerID → dim_customer |
-| salesperson_sk | SalesOrderHeader.SalesPersonID → dim_employee |
+| employee_sk | SalesOrderHeader.SalesPersonID → dim_employee |
 | territory_sk | SalesOrderHeader.TerritoryID → dim_territory |
 | bill_to_address_sk | SalesOrderHeader.BillToAddressID → dim_address |
 | ship_to_address_sk | SalesOrderHeader.ShipToAddressID → dim_address |
