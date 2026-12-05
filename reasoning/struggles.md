@@ -123,7 +123,7 @@ What's confusing: is there a `dim_salesperson`?
 
 Options considered:
 - A: build a separate salesperson dimension. Rejected: all 17 salespeople are employees, so it would duplicate `dim_employee`.
-- B: point `salesperson_sk` at `dim_employee`. Chosen.
+- B: point `employee_sk` at `dim_employee`. Chosen.
 
 Resolution: B.
 
@@ -388,3 +388,54 @@ Options considered:
 - C: separate factless fact at order and reason grain.
 
 Resolution: on hold.
+
+---
+
+## 2026-12-05: Can the order number be the only conformed dimension?
+
+Process: sales
+Status: open
+
+What's confusing: `fact_sales_order_detail` carries `sales_order_id` as a degenerate dimension. `fact_sales_order_reason` carries `sales_order_id` and `sales_reason_sk`. Is `sales_order_id` enough as the only conformed dimension between them, or must the header dimensions be copied onto the reason fact?
+
+Options considered:
+- A: `sales_order_id` only. It aligns both facts at order grain. It carries no attributes, so the reason fact can only be grouped by order unless the line fact is also in the query. User considered this acceptable, then moved away from it.
+- B: copy the header dimension keys (date, customer, territory, salesperson, ...) onto the reason fact at ETL. The reason fact becomes independently sliceable. Duplicates keys and adds an ETL path that must resolve the same natural keys to the same surrogate keys as the line fact.
+
+What's still unclear:
+- Whether drill across by `sales_order_id` alone loses customer/date slicing. Those are functionally determined by the order and are already on the line side of the merge, so it works while the line fact is in the query. That is a dependency, not a hard loss.
+- Revenue beside a multivalued reason fans out. Conformed dimensions do not fix this; only an allocation weight, a count, or keeping revenue at order grain does.
+
+Resolution: none. User leaned to B at the end of the session.
+
+---
+
+## 2026-12-05 — Drill-across, degenerate key, and a factless participant
+
+Process: sales
+Status: open
+
+What's confusing: in a drill-across, is the degenerate dimension the "first participant", and does aggregation make it unique? Two facts share a repeated order-level degenerate key, and one side is factless (order plus reason). At day grain the degenerate key is aggregated away. At order grain it is a group-by key, so it is unique per side and the join is 1:1, but the factless side's measure is order-reason pairs, not orders, so what it contributes at that grain is unclear.
+
+Options considered:
+- A: group both sides by the degenerate key (order) and join 1:1, factless side contributes `count(*)`.
+- B: group both sides by date and drop the degenerate key.
+- C: drill across only where a real conformed dimension exists, and treat the factless fact as a separate count.
+
+Resolution: open.
+
+---
+
+## 2026-12-05 — Salesperson flattens into dim_employee
+
+Process: sales
+Status: resolved
+
+What's confusing: separate `dim_salesperson`, a fact, or columns on `dim_employee`.
+
+Options considered:
+- A: separate `dim_salesperson`.
+- B: treat `Sales.SalesPerson` as a fact.
+- C: import the salesperson columns into `dim_employee`, accept nulls for the 273 non-salespeople. Chosen.
+
+Resolution: C for now. Recorded as possibly wrong.

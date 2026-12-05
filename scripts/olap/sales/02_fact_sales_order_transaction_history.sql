@@ -22,7 +22,7 @@ SELECT
     p.product_sk,
     CAST(strftime(t.TransactionDate, '%Y%m%d') AS INTEGER) AS transaction_date_key,
     c.customer_sk,
-    e.employee_sk AS salesperson_sk,
+    e.employee_sk AS employee_sk,
     tr.territory_sk,
     ba.address_sk AS bill_to_address_sk,
     sa.address_sk AS ship_to_address_sk,

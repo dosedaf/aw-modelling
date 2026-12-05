@@ -13,7 +13,6 @@ Later (not started):
 
 Doubt:
 - Sales.ShoppingCartItem
-- Sales.SalesTaxRate
 
 Done:
 - [x] Purchasing.PurchaseOrderDetail + PurchaseOrderHeader
@@ -34,6 +33,9 @@ Done:
 - [x] fact_sales_order_reason (27,647 rows, factless)
 - [x] fact_product_special_offer (538 rows, factless)
 - [x] fact_product_cost_history (395 rows)
+- [x] dim_state_province (181 rows)
+- [x] fact_sales_tax_rate (29 rows)
+- [x] dim_employee extended with salesperson attributes, facts renamed to employee_sk
 
 ## Work order process (on hold)
 
@@ -82,23 +84,26 @@ Next:
 - Work order routing grain: does `ProductID` belong in the grain? The grain may come from the key, not the dimensions.
 - dim_scrap_reason exists as its own dimension even though it is just a name. Kept for now.
 - `fact_purchase_order_transaction_history`: `transaction_date_key` and `order_date_key` may hold the same values. Redundancy kept on purpose.
-- `fact_sales_order_transaction_history` grain conflict: the MD says "a customer buying a specific product from a salesperson", which is the order line grain, not the transaction record grain. Not resolved.
 - Transaction history subtype facts drop `reference_order_id` and `reference_order_line_id` after the join, so the by-order link is closed. Not resolved.
 - `fact_work_order_transaction_history` does not import `ScrapReasonID` from the work order. May matter for drill across. look for this later.
 - Outrigger dimensions (`dim_currency_rate`, `dim_special_offer`, `dim_product`) point at `dim_date`. Not sure it is the right call, this is just the reasoning for now.
 - `ProductVendor`: standard_price, min/max/on-order quantities and lead time may be descriptive context rather than measures, depending on whether we aggregate. look for this later.
-- `fact_sales_order_reason`: `sales_order_id` is a natural key from the order header, not a dimension key, and there is no header-grain fact. Probably wrong. look for this later.
+- `dim_employee` extended with salesperson attributes: no Kimball theory found for this, not really flattening a normalized dimension. look for this later.
+- `dim_employee` uses `is_salesperson` plus nulls for non-salespeople instead of an "N/A" value. look for this later.
 
 ## Issues
 
 - [ ] Shared party key under different names: `Person.BusinessEntityID`, `Sales.Customer.PersonID`, `Sales.Customer.StoreID`, `HumanResources.Employee.BusinessEntityID`, `Sales.SalesPerson.BusinessEntityID`, `Purchasing.Vendor.BusinessEntityID`, `Sales.Store.BusinessEntityID`. Same value domain, different column names. Decide a consistent rule.
 - [ ] SalesPerson: what the fuck is a salesperson, and what are SalesQuota, SalesYTD and SalesLastYear doing there? Are they measurements, or just descriptive context for what the salesperson has done? No idea yet. Feels unsafe, come back to it.
-- [ ] `Sales.SalesPerson` may be a fact, not a dimension. It carries SalesQuota, Bonus, CommissionPct, SalesYTD, SalesLastYear and a TerritoryID. On hold, no brain for it right now.
 - [ ] size_unit_measure_code / weight_unit_measure_code: Kimball said something about measurement units, local vs global. Revisit.
 - [ ] fact_sales_order_detail allocation drift: freight +1.63, tax −0.0003, total_due +1.65 vs header. Basic math only, slight drift accepted for now.
 - [ ] `fact_purchase_order_detail.product_id` is still the natural key because the fact was built before surrogate keys were introduced. Change it to `product_sk`.
 
 ## Resolved issues
+
+- [x] `fact_sales_order_reason`: `sales_order_id` stays a degenerate key; the header context is imported from `SalesOrderHeader` at ETL time, so no fact to fact join.
+
+- [x] `fact_sales_order_transaction_history` grain: stated as a transaction history record of a customer buying a specific product from a salesperson.
 
 - [x] `Sales.SpecialOffer` is a dimension, not a fact. `discount_pct`, `min_qty`, `max_qty` are descriptive context, not measures.
 

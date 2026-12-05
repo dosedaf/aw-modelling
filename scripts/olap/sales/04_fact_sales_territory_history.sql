@@ -5,7 +5,7 @@
 CREATE OR REPLACE TABLE fact_sales_territory_history AS
 SELECT
     row_number() OVER (ORDER BY h.BusinessEntityID, h.StartDate) AS sales_territory_history_sk,
-    e.employee_sk AS salesperson_sk,
+    e.employee_sk AS employee_sk,
     t.territory_sk,
     CAST(strftime(h.StartDate, '%Y%m%d') AS INTEGER) AS start_date_key,
     CAST(strftime(h.EndDate, '%Y%m%d') AS INTEGER) AS end_date_key

@@ -33,6 +33,7 @@ ATTACH 'db/oltp.duckdb' AS oltp (READ_ONLY);
 .read scripts/olap/dimensions/dim_shift.sql
 .read scripts/olap/dimensions/dim_department.sql
 .read scripts/olap/dimensions/dim_sales_reason.sql
+.read scripts/olap/dimensions/dim_state_province.sql
 
 -- Sales.
 .read scripts/olap/sales/01_fact_sales_order_detail.sql
@@ -41,6 +42,7 @@ ATTACH 'db/oltp.duckdb' AS oltp (READ_ONLY);
 .read scripts/olap/sales/04_fact_sales_territory_history.sql
 .read scripts/olap/sales/05_fact_sales_order_reason.sql
 .read scripts/olap/sales/06_fact_product_special_offer.sql
+.read scripts/olap/sales/07_fact_sales_tax_rate.sql
 
 -- Purchasing.
 .read scripts/olap/purchasing/01_fact_purchase_order_detail.sql

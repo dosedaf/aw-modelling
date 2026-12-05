@@ -2,6 +2,8 @@
 
 How much of each source schema is used by the OLAP build.
 
+43 of 68 used. Counting the 6 tables marked not needed in analytics as handled: 49 of 68, 72%.
+
 ## Not done
 
 ### HumanResources (0 of 6 not done)
@@ -41,11 +43,9 @@ How much of each source schema is used by the OLAP build.
 
 - none
 
-### Sales (4 of 19 not done)
+### Sales (2 of 19 not done)
 
 - [ ] ~~PersonCreditCard (19,118)~~ (not needed in analytics)
-- [ ] SalesPerson (17)
-- [ ] SalesTaxRate (29)
 - [ ] ~~ShoppingCartItem (3)~~ (not needed in analytics)
 
 ## Done
@@ -88,7 +88,7 @@ How much of each source schema is used by the OLAP build.
 - [x] ShipMethod (5)
 - [x] Vendor (104)
 
-### Sales (15 of 19 done)
+### Sales (17 of 19 done)
 
 - [x] CountryRegionCurrency (109)
 - [x] CreditCard (19,118)
@@ -98,8 +98,10 @@ How much of each source schema is used by the OLAP build.
 - [x] SalesOrderDetail (121,317)
 - [x] SalesOrderHeader (31,465)
 - [x] SalesOrderHeaderSalesReason (27,647)
+- [x] SalesPerson (17)
 - [x] SalesPersonQuotaHistory (163)
 - [x] SalesReason (10)
+- [x] SalesTaxRate (29)
 - [x] SalesTerritory (10)
 - [x] SalesTerritoryHistory (17)
 - [x] SpecialOffer (16)

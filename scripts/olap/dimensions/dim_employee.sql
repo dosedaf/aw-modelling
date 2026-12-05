@@ -21,6 +21,14 @@ SELECT row_number() OVER (ORDER BY e.BusinessEntityID) AS employee_sk,
        p.LastName AS last_name,
        p.Title AS title,
        p.EmailPromotion AS email_promotion,
-       p.PersonType AS person_type
+       p.PersonType AS person_type,
+       s.TerritoryID AS territory_id,
+       s.SalesQuota AS sales_quota,
+       s.Bonus AS bonus,
+       s.CommissionPct AS commission_pct,
+       s.SalesYTD AS sales_ytd,
+       s.SalesLastYear AS sales_last_year,
+       s.BusinessEntityID IS NOT NULL AS is_salesperson
 FROM oltp.HumanResources.Employee e
-JOIN oltp.Person.Person p ON p.BusinessEntityID = e.BusinessEntityID;
+JOIN oltp.Person.Person p ON p.BusinessEntityID = e.BusinessEntityID
+LEFT JOIN oltp.Sales.SalesPerson s ON s.BusinessEntityID = e.BusinessEntityID;

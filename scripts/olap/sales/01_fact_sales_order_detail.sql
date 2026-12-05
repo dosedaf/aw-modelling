@@ -41,7 +41,7 @@ SELECT
     SalesOrderID AS sales_order_id,
     SalesOrderDetailID AS sales_order_detail_id,
     c.customer_sk,
-    e.employee_sk AS salesperson_sk,
+    e.employee_sk AS employee_sk,
     t.territory_sk,
     ba.address_sk AS bill_to_address_sk,
     sa.address_sk AS ship_to_address_sk,
@@ -91,7 +91,7 @@ SELECT
     (SELECT count(DISTINCT (sales_order_id, sales_order_detail_id))
        FROM fact_sales_order_detail) AS distinct_grain,
     (SELECT count(*) FROM fact_sales_order_detail WHERE customer_sk IS NULL) AS customer_nulls,
-    (SELECT count(*) FROM fact_sales_order_detail WHERE salesperson_sk IS NULL) AS salesperson_nulls,
+    (SELECT count(*) FROM fact_sales_order_detail WHERE employee_sk IS NULL) AS salesperson_nulls,
     (SELECT count(*) FROM fact_sales_order_detail WHERE territory_sk IS NULL) AS territory_nulls,
     (SELECT count(*) FROM fact_sales_order_detail WHERE product_sk IS NULL) AS product_nulls,
     (SELECT count(*) FROM fact_sales_order_detail WHERE special_offer_sk IS NULL) AS offer_nulls,
