@@ -1,8 +1,8 @@
-# Source table coverage
+# Source table coverage v1
 
 How much of each source schema is used by the OLAP build.
 
-47 of 52 used, 90%. Tables marked not needed in analytics are excluded from the total.
+47 of 47 used, 100%. Tables marked not needed in analytics or deferred to V2 are excluded from the total.
 
 ## Not done
 
@@ -10,13 +10,13 @@ How much of each source schema is used by the OLAP build.
 
 - none
 
-### Person (5 not done of 9)
+### Person (0 not done of 4)
 
-- [ ] AddressType (6)
-- [ ] BusinessEntity (20,777)
-- [ ] BusinessEntityAddress (19,614)
-- [ ] BusinessEntityContact (909)
-- [ ] ContactType (20)
+- [ ] ~~AddressType (6)~~ (V2)
+- [ ] ~~BusinessEntity (20,777)~~ (V2)
+- [ ] ~~BusinessEntityAddress (19,614)~~ (V2)
+- [ ] ~~BusinessEntityContact (909)~~ (V2)
+- [ ] ~~ContactType (20)~~ (V2)
 - [ ] ~~EmailAddress (19,972)~~ (not needed in analytics)
 - [ ] ~~Password (19,972)~~ (not needed in analytics)
 - [ ] ~~PersonPhone (19,972)~~ (not needed in analytics)
@@ -55,7 +55,7 @@ How much of each source schema is used by the OLAP build.
 - [x] JobCandidate (13)
 - [x] Shift (3)
 
-### Person (4 of 9 done)
+### Person (4 of 4 done)
 
 - [x] Address (19,614)
 - [x] CountryRegion (238)

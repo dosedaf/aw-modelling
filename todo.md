@@ -94,6 +94,12 @@ Next:
 - `dim_employee` extended with salesperson attributes: no Kimball theory found for this, not really flattening a normalized dimension. look for this later.
 - `dim_employee` uses `is_salesperson` plus nulls for non-salespeople instead of an "N/A" value. look for this later.
 - `fact_bill_of_materials`: `product_assembly_sk` and `component_sk` both point at `dim_product` in two roles. Whether they should be named `_id` or `_sk` is unresolved. look for this later.
+- `fact_sales_order_reason` is bridge-shaped but has no group key. To act as a real bridge it needs `reason_group_sk`, and the sales fact must carry that key; joining would then fan out and need a weighting factor. look for this later.
+
+## For V2
+
+- Party hub or party dimension. Not for v1. The role dimensions already answer the role-level questions, and `business_entity_id` handles dedupe.
+- Person.AddressType, BusinessEntity, BusinessEntityAddress, BusinessEntityContact, ContactType. Deferred with the hub; they are the party layer, not needed for v1 stars.
 
 ## Issues
 

@@ -1,5 +1,7 @@
 # Session 2026-12-01: transaction history, drill-across, conformance
 
+> Note added later: `fact_sales_order` and `fact_work_order_detail` in this capture are hypothetical and were never built. The sales fact is `fact_sales_order_detail`.
+
 Raw capture of one design session about `fact_sales_order_transaction_history`.
 
 User turns are reproduced as dictated. Dictation errors, repetitions, cut-off words and profanity are kept on purpose. Agent turns are reproduced as sent, including the ones that drifted because the project context was deliberately withheld at the start.
