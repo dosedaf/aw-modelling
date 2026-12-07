@@ -9,7 +9,6 @@ On hold (started, paused):
 - (nothing right now)
 
 Later (not started):
-- Production.BillOfMaterials
 
 Doubt:
 - Sales.ShoppingCartItem
@@ -35,6 +34,10 @@ Done:
 - [x] fact_product_cost_history (395 rows)
 - [x] dim_state_province (181 rows)
 - [x] fact_sales_tax_rate (29 rows)
+- [x] dim_unit_measure (38 rows)
+- [x] fact_bill_of_materials (2,679 rows)
+- [x] fact_product_inventory (1,069 rows)
+- [x] fact_product_list_price_history (395 rows)
 - [x] dim_employee extended with salesperson attributes, facts renamed to employee_sk
 
 ## Work order process (on hold)
@@ -90,6 +93,7 @@ Next:
 - `ProductVendor`: standard_price, min/max/on-order quantities and lead time may be descriptive context rather than measures, depending on whether we aggregate. look for this later.
 - `dim_employee` extended with salesperson attributes: no Kimball theory found for this, not really flattening a normalized dimension. look for this later.
 - `dim_employee` uses `is_salesperson` plus nulls for non-salespeople instead of an "N/A" value. look for this later.
+- `fact_bill_of_materials`: `product_assembly_sk` and `component_sk` both point at `dim_product` in two roles. Whether they should be named `_id` or `_sk` is unresolved. look for this later.
 
 ## Issues
 
@@ -97,9 +101,11 @@ Next:
 - [ ] SalesPerson: what the fuck is a salesperson, and what are SalesQuota, SalesYTD and SalesLastYear doing there? Are they measurements, or just descriptive context for what the salesperson has done? No idea yet. Feels unsafe, come back to it.
 - [ ] size_unit_measure_code / weight_unit_measure_code: Kimball said something about measurement units, local vs global. Revisit.
 - [ ] fact_sales_order_detail allocation drift: freight +1.63, tax −0.0003, total_due +1.65 vs header. Basic math only, slight drift accepted for now.
-- [ ] `fact_purchase_order_detail.product_id` is still the natural key because the fact was built before surrogate keys were introduced. Change it to `product_sk`.
+- [ ] `fact_product_vendor.unit_measure_code` points at no dimension. `dim_unit_measure` does not exist yet, and the fact uses the natural key instead of an SK.
 
 ## Resolved issues
+
+- [x] `fact_purchase_order_detail.product_sk` now resolved from `dim_product`; 0 nulls, 0 orphans.
 
 - [x] `fact_sales_order_reason`: `sales_order_id` stays a degenerate key; the header context is imported from `SalesOrderHeader` at ETL time, so no fact to fact join.
 

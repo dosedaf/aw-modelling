@@ -2,7 +2,7 @@
 
 How much of each source schema is used by the OLAP build.
 
-43 of 62 used, 69%. Tables marked not needed in analytics are excluded from the total.
+47 of 52 used, 90%. Tables marked not needed in analytics are excluded from the total.
 
 ## Not done
 
@@ -22,22 +22,18 @@ How much of each source schema is used by the OLAP build.
 - [ ] ~~PersonPhone (19,972)~~ (not needed in analytics)
 - [ ] ~~PhoneNumberType (3)~~ (not needed in analytics)
 
-### Production (14 not done of 25)
+### Production (0 not done of 15)
 
-- [ ] BillOfMaterials (2,679)
-- [ ] Culture (8)
-- [ ] Document (12)
-- [ ] Illustration (5)
-- [ ] ProductDescription (762)
-- [ ] ProductDocument (32)
-- [ ] ProductInventory (1,069)
-- [ ] ProductListPriceHistory (395)
-- [ ] ProductModelIllustration (7)
-- [ ] ProductModelProductDescriptionCulture (762)
-- [ ] ProductPhoto (101)
-- [ ] ProductProductPhoto (504)
-- [ ] ProductReview (4)
-- [ ] UnitMeasure (38)
+- [ ] ~~Culture (8)~~ (not needed in analytics)
+- [ ] ~~Document (12)~~ (not needed in analytics)
+- [ ] ~~Illustration (5)~~ (not needed in analytics)
+- [ ] ~~ProductDescription (762)~~ (not needed in analytics)
+- [ ] ~~ProductDocument (32)~~ (not needed in analytics)
+- [ ] ~~ProductModelIllustration (7)~~ (not needed in analytics)
+- [ ] ~~ProductModelProductDescriptionCulture (762)~~ (not needed in analytics)
+- [ ] ~~ProductPhoto (101)~~ (not needed in analytics)
+- [ ] ~~ProductProductPhoto (504)~~ (not needed in analytics)
+- [ ] ~~ProductReview (4)~~ (not needed in analytics)
 
 ### Purchasing (0 not done of 5)
 
@@ -66,17 +62,21 @@ How much of each source schema is used by the OLAP build.
 - [x] Person (19,972)
 - [x] StateProvince (181)
 
-### Production (11 of 25 done)
+### Production (15 of 15 done)
 
+- [x] BillOfMaterials (2,679)
 - [x] Location (14)
 - [x] Product (504)
 - [x] ProductCategory (4)
 - [x] ProductCostHistory (395)
+- [x] ProductInventory (1,069)
+- [x] ProductListPriceHistory (395)
 - [x] ProductModel (128)
 - [x] ProductSubcategory (37)
 - [x] ScrapReason (16)
 - [x] TransactionHistory (113,443)
 - [x] TransactionHistoryArchive (89,253)
+- [x] UnitMeasure (38)
 - [x] WorkOrder (72,591)
 - [x] WorkOrderRouting (67,131)
 
