@@ -43,7 +43,7 @@ SELECT
     CAST(strftime(ShipDate, '%Y%m%d') AS INTEGER) AS ship_date_key,
     RevisionNumber AS revision_number,
     CAST(strftime(DueDate, '%Y%m%d') AS INTEGER) AS due_date_key,
-    ProductID AS product_id,
+    p.product_sk,
     OrderQty AS order_qty,
     UnitPrice AS unit_price,
     LineTotal AS line_total,
@@ -57,7 +57,8 @@ SELECT
     CASE WHEN order_line_total = 0 THEN 0
          ELSE CAST(ROUND(TaxAmt * LineTotal / order_line_total, 4) AS DECIMAL(19,4))
     END AS tax_amt_allocated
-FROM x;
+FROM x
+LEFT JOIN dim_product p ON p.product_id = x.ProductID;
 
 -- Self-check: grain, dimension coverage, and allocated vs header totals.
 SELECT
