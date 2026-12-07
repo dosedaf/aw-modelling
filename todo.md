@@ -85,11 +85,9 @@ Next:
 
 - Work order routing natural key: is `work_order_id` enough, or does the key need to revolve around the operations? `work_order_id` for now.
 - Work order routing grain: does `ProductID` belong in the grain? The grain may come from the key, not the dimensions.
-- dim_scrap_reason exists as its own dimension even though it is just a name. Kept for now.
 - `fact_purchase_order_transaction_history`: `transaction_date_key` and `order_date_key` may hold the same values. Redundancy kept on purpose.
 - Transaction history subtype facts drop `reference_order_id` and `reference_order_line_id` after the join, so the by-order link is closed. Not resolved.
 - `fact_work_order_transaction_history` does not import `ScrapReasonID` from the work order. May matter for drill across. look for this later.
-- Outrigger dimensions (`dim_currency_rate`, `dim_special_offer`, `dim_product`) point at `dim_date`. Not sure it is the right call, this is just the reasoning for now.
 - `ProductVendor`: standard_price, min/max/on-order quantities and lead time may be descriptive context rather than measures, depending on whether we aggregate. look for this later.
 - `dim_employee` extended with salesperson attributes: no Kimball theory found for this, not really flattening a normalized dimension. look for this later.
 - `dim_employee` uses `is_salesperson` plus nulls for non-salespeople instead of an "N/A" value. look for this later.
@@ -107,9 +105,12 @@ Next:
 - [ ] SalesPerson: what the fuck is a salesperson, and what are SalesQuota, SalesYTD and SalesLastYear doing there? Are they measurements, or just descriptive context for what the salesperson has done? No idea yet. Feels unsafe, come back to it.
 - [ ] size_unit_measure_code / weight_unit_measure_code: Kimball said something about measurement units, local vs global. Revisit.
 - [ ] fact_sales_order_detail allocation drift: freight +1.63, tax −0.0003, total_due +1.65 vs header. Basic math only, slight drift accepted for now.
-- [ ] `fact_product_vendor.unit_measure_code` points at no dimension. `dim_unit_measure` does not exist yet, and the fact uses the natural key instead of an SK.
+- [ ] `fact_product_vendor.unit_measure_code` uses the natural key. `dim_unit_measure` now exists, so switch to `unit_measure_sk`.
 
 ## Resolved issues
+
+- [x] `dim_scrap_reason` stays its own dimension; a name-only dimension is accepted.
+- [x] Outrigger dimensions reviewed: `dim_currency_rate`, `dim_special_offer`, `dim_product`, `dim_state_province`. Permissible.
 
 - [x] `fact_purchase_order_detail.product_sk` now resolved from `dim_product`; 0 nulls, 0 orphans.
 
